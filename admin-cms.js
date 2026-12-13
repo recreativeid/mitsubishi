@@ -14,6 +14,66 @@
   let isAdminActive = false;
   let selectedEl = null;
   let selectedEditId = null;
+  const blobUrlCache = {};
+
+  // ==================== INDEXEDDB FOR LARGE VIDEO BLOBS ====================
+  function openMediaDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('MitsuAdminMediaDB', 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('videos')) db.createObjectStore('videos');
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveVideoBlob(key, blob) {
+    const db = await openMediaDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('videos', 'readwrite');
+      tx.objectStore('videos').put(blob, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function getVideoBlobUrl(key) {
+    if (blobUrlCache[key]) return blobUrlCache[key];
+    const db = await openMediaDB();
+    return new Promise((resolve) => {
+      const tx = db.transaction('videos', 'readonly');
+      const req = tx.objectStore('videos').get(key);
+      req.onsuccess = () => {
+        if (req.result) {
+          blobUrlCache[key] = URL.createObjectURL(req.result);
+          resolve(blobUrlCache[key]);
+        } else {
+          resolve(null);
+        }
+      };
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function deleteVideoBlob(key) {
+    const db = await openMediaDB();
+    return new Promise((resolve) => {
+      const tx = db.transaction('videos', 'readwrite');
+      tx.objectStore('videos').delete(key);
+      tx.oncomplete = () => resolve(true);
+    });
+  }
+
+  async function clearAllVideoBlobs() {
+    const db = await openMediaDB();
+    return new Promise((resolve) => {
+      const tx = db.transaction('videos', 'readwrite');
+      tx.objectStore('videos').clear();
+      tx.oncomplete = () => resolve(true);
+    });
+  }
 
   function getCreds() {
     try {
@@ -49,12 +109,11 @@
   function tagEditableElements() {
     const roots = [document.querySelector('main'), document.querySelector('footer')].filter(Boolean);
     let idx = 0;
-    const selector = 'h1, h2, h3, h4, p, li, a, img';
+    const selector = 'h1, h2, h3, h4, p, li, a, img, video';
     roots.forEach(root => {
       root.querySelectorAll(selector).forEach(el => {
         if (el.closest('#admin-ui-root')) return;
         if (el.tagName === 'A' && el.querySelector('img, svg')) {
-          // Only tag inner span if it has text
           const span = el.querySelector('span');
           if (span && !span.dataset.cmsId) {
             span.dataset.cmsId = `cms-el-${idx++}`;
@@ -69,6 +128,13 @@
           }
           return;
         }
+        if (el.tagName === 'VIDEO') {
+          if (!el.dataset.cmsId && !el.dataset.cmsCustom) {
+            el.dataset.cmsId = `cms-vid-${idx++}`;
+            el.dataset.cmsType = 'video';
+          }
+          return;
+        }
         // Skip containers that hold complex nested block elements
         if (el.querySelector('img, video, iframe, table, form, input, select, div')) return;
         if (!el.textContent.trim()) return;
@@ -80,39 +146,47 @@
     });
   }
 
-  // Apply saved edits (text, links, images, deleted items, added client images)
-  function applySavedEdits() {
+  // Apply saved edits (text, links, images, videos, deleted items, added client media)
+  async function applySavedEdits() {
     tagEditableElements();
     const edits = getEdits();
-    Object.keys(edits).forEach(id => {
+    for (const id of Object.keys(edits)) {
       const el = document.querySelector(`[data-cms-id="${id}"]`);
-      if (!el) return;
+      if (!el) continue;
       const entry = edits[id];
       if (entry.deleted) {
         const card = el.closest('.bento-card, .bento-soft');
-        if (el.tagName === 'IMG' && card && card.querySelectorAll('img').length === 1 && !card.querySelector('h2, h3, form')) {
+        if ((el.tagName === 'IMG' || el.tagName === 'VIDEO') && card && card.querySelectorAll('img, video').length === 1 && !card.querySelector('h2, h3, form')) {
           card.style.display = 'none';
         } else {
           el.style.display = 'none';
         }
-        return;
+        continue;
       }
       if (entry.type === 'image' && entry.src) {
         el.src = entry.src;
         if (entry.alt !== undefined) el.alt = entry.alt;
+      } else if (entry.type === 'video') {
+        if (entry.idbKey) {
+          const url = await getVideoBlobUrl(entry.idbKey);
+          if (url) el.src = url;
+        } else if (entry.src) {
+          el.src = entry.src;
+        }
       } else if (entry.text !== undefined) {
         el.textContent = entry.text;
         if (entry.href !== undefined && el.tagName === 'A') el.href = entry.href;
       }
-    });
-    renderCustomClientMedia();
+    }
+    await renderCustomClientMedia();
   }
 
   function getCustomClients() {
     try {
-      return JSON.parse(localStorage.getItem(KEYS.CLIENT_CUSTOM)) || { photos: [], posters: [] };
+      const d = JSON.parse(localStorage.getItem(KEYS.CLIENT_CUSTOM)) || {};
+      return { photos: d.photos || [], posters: d.posters || [], videos: d.videos || [] };
     } catch {
-      return { photos: [], posters: [] };
+      return { photos: [], posters: [], videos: [] };
     }
   }
 
@@ -126,9 +200,22 @@
     }
   }
 
-  function renderCustomClientMedia() {
+  async function renderCustomClientMedia() {
     const data = getCustomClients();
     document.querySelectorAll('.cms-custom-media').forEach(n => n.remove());
+
+    const videoGrid = document.getElementById('client-video-grid');
+    if (videoGrid && data.videos.length) {
+      for (let i = 0; i < data.videos.length; i++) {
+        const item = data.videos[i];
+        const src = item.idbKey ? await getVideoBlobUrl(item.idbKey) : item.src;
+        if (!src) continue;
+        const wrap = document.createElement('div');
+        wrap.className = 'cms-custom-media bento-card rounded-2xl p-2 overflow-hidden relative';
+        wrap.innerHTML = `<video src="${src}" controls playsinline preload="metadata" class="w-full h-auto rounded-xl block bg-black" data-cms-custom="videos" data-cms-custom-idx="${i}"></video>`;
+        videoGrid.prepend(wrap);
+      }
+    }
 
     const photoGrid = document.getElementById('client-photo-grid');
     if (photoGrid && data.photos.length) {
@@ -250,10 +337,10 @@
       <div id="admin-topbar" class="hidden fixed top-0 inset-x-0 z-[80] h-12 bg-[#111111] text-white px-3 sm:px-6 flex items-center justify-between gap-2 text-xs shadow-md">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span class="font-semibold truncate">Portal Admin · Klik teks atau gambar untuk edit</span>
+          <span class="font-semibold truncate">Portal Admin · Klik teks, gambar, atau video untuk edit</span>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="window.MitsuAdmin.openAddMedia()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-full text-[11px] font-medium">+ Tambah Gambar</button>
+          <button onclick="window.MitsuAdmin.openAddMedia()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-full text-[11px] font-medium">+ Tambah Media</button>
           <button onclick="window.MitsuAdmin.openAccountModal()" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-full text-[11px] font-medium">Akun</button>
           <button onclick="window.MitsuAdmin.resetAll()" class="hidden sm:inline-block bg-white/10 hover:bg-red-600/80 text-white px-3 py-1.5 rounded-full text-[11px] font-medium">Reset</button>
           <button onclick="window.MitsuAdmin.logout()" class="bg-white text-ink hover:bg-zinc-200 px-3 py-1.5 rounded-full text-[11px] font-semibold">Keluar</button>
@@ -387,50 +474,68 @@
     sidebar.classList.remove('translate-x-full');
     document.body.classList.add('admin-sidebar-open');
 
-    // Custom added client media?
+    // Custom added client media (photo / poster / video)?
     if (el.dataset.cmsCustom) {
       const cat = el.dataset.cmsCustom;
       const idx = parseInt(el.dataset.cmsCustomIdx, 10);
-      title.textContent = 'Edit Gambar Tambahan';
+      const isVid = cat === 'videos';
+      title.textContent = isVid ? 'Edit Video Tambahan' : 'Edit Gambar Tambahan';
       body.innerHTML = `
         <div class="space-y-4">
           <div class="rounded-2xl overflow-hidden border border-black/10 bg-soft p-2">
-            <img id="sb-img-preview" src="${el.src}" class="w-full h-auto rounded-xl block" />
+            ${isVid
+              ? `<video id="sb-media-preview" src="${el.src}" controls playsinline class="w-full h-auto rounded-xl block bg-black"></video>`
+              : `<img id="sb-media-preview" src="${el.src}" class="w-full h-auto rounded-xl block" />`}
           </div>
           <div>
-            <label class="block font-semibold text-ink mb-1.5">Upload Gambar Pengganti</label>
-            <input id="sb-file-input" type="file" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#111111] file:text-white file:text-xs file:cursor-pointer" />
+            <label class="block font-semibold text-ink mb-1.5">${isVid ? 'Upload Video Pengganti (MP4/WebM)' : 'Upload Gambar Pengganti'}</label>
+            <input id="sb-file-input" type="file" accept="${isVid ? 'video/*' : 'image/*'}" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#111111] file:text-white file:text-xs file:cursor-pointer" />
           </div>
           <div class="pt-2 flex flex-col gap-2">
             <button id="sb-save-custom" class="w-full bg-[#111111] hover:bg-zinc-800 text-white font-medium py-3 rounded-full">Simpan Perubahan</button>
-            <button id="sb-del-custom" class="w-full bg-red-50 hover:bg-red-100 text-red-600 font-medium py-2.5 rounded-full border border-red-200">Hapus Gambar Ini</button>
+            <button id="sb-del-custom" class="w-full bg-red-50 hover:bg-red-100 text-red-600 font-medium py-2.5 rounded-full border border-red-200">Hapus ${isVid ? 'Video' : 'Gambar'} Ini</button>
           </div>
         </div>
       `;
       let pendingSrc = el.src;
+      let pendingFile = null;
       document.getElementById('sb-file-input').addEventListener('change', async ev => {
         if (ev.target.files[0]) {
-          pendingSrc = await compressImageFile(ev.target.files[0]);
-          document.getElementById('sb-img-preview').src = pendingSrc;
+          if (isVid) {
+            pendingFile = ev.target.files[0];
+            pendingSrc = URL.createObjectURL(pendingFile);
+            document.getElementById('sb-media-preview').src = pendingSrc;
+          } else {
+            pendingSrc = await compressImageFile(ev.target.files[0]);
+            document.getElementById('sb-media-preview').src = pendingSrc;
+          }
         }
       });
-      document.getElementById('sb-save-custom').onclick = () => {
+      document.getElementById('sb-save-custom').onclick = async () => {
         const data = getCustomClients();
-        data[cat][idx].src = pendingSrc;
+        if (isVid && pendingFile) {
+          const idbKey = data[cat][idx].idbKey || `custom-vid-${Date.now()}`;
+          await saveVideoBlob(idbKey, pendingFile);
+          delete blobUrlCache[idbKey];
+          data[cat][idx].idbKey = idbKey;
+        } else {
+          data[cat][idx].src = pendingSrc;
+        }
         if (saveCustomClients(data)) {
-          renderCustomClientMedia();
+          await renderCustomClientMedia();
           closeSidebar();
-          showToast('Gambar berhasil diperbarui.');
+          showToast(`${isVid ? 'Video' : 'Gambar'} berhasil diperbarui.`);
         }
       };
-      document.getElementById('sb-del-custom').onclick = () => {
-        if (!confirm('Hapus gambar ini?')) return;
+      document.getElementById('sb-del-custom').onclick = async () => {
+        if (!confirm(`Hapus ${isVid ? 'video' : 'gambar'} ini?`)) return;
         const data = getCustomClients();
+        if (isVid && data[cat][idx].idbKey) await deleteVideoBlob(data[cat][idx].idbKey);
         data[cat].splice(idx, 1);
         saveCustomClients(data);
-        renderCustomClientMedia();
+        await renderCustomClientMedia();
         closeSidebar();
-        showToast('Gambar berhasil dihapus.');
+        showToast(`${isVid ? 'Video' : 'Gambar'} berhasil dihapus.`);
       };
       return;
     }
@@ -491,6 +596,75 @@
         closeSidebar();
         showToast('Gambar berhasil dihapus.');
       };
+    } else if (type === 'video') {
+      title.textContent = 'Edit / Ganti Video';
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="rounded-2xl overflow-hidden border border-black/10 bg-soft p-2">
+            <video id="sb-vid-preview" src="${el.src}" controls playsinline class="w-full h-auto rounded-xl block bg-black"></video>
+          </div>
+          <div>
+            <label class="block font-semibold text-ink mb-1.5">Upload Video Baru (MP4 / WebM)</label>
+            <input id="sb-vid-file" type="file" accept="video/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#111111] file:text-white file:text-xs file:cursor-pointer" />
+          </div>
+          <div>
+            <label class="block font-semibold text-ink mb-1.5">Atau URL Video</label>
+            <input id="sb-vid-url" type="text" value="${el.getAttribute('src') || ''}" class="w-full px-3.5 py-2.5 rounded-xl bg-soft border border-black/10 text-xs" />
+          </div>
+          <div class="pt-2 flex flex-col gap-2">
+            <button id="sb-save-vid" class="w-full bg-[#111111] hover:bg-zinc-800 text-white font-medium py-3 rounded-full">Simpan Video</button>
+            <button id="sb-del-vid" class="w-full bg-red-50 hover:bg-red-100 text-red-600 font-medium py-2.5 rounded-full border border-red-200">Hapus Video Ini</button>
+          </div>
+        </div>
+      `;
+      let pendingSrc = el.getAttribute('src');
+      let pendingFile = null;
+      document.getElementById('sb-vid-file').addEventListener('change', ev => {
+        if (ev.target.files[0]) {
+          pendingFile = ev.target.files[0];
+          pendingSrc = URL.createObjectURL(pendingFile);
+          document.getElementById('sb-vid-preview').src = pendingSrc;
+          document.getElementById('sb-vid-url').value = `(Video terunggah: ${pendingFile.name})`;
+        }
+      });
+      document.getElementById('sb-vid-url').addEventListener('input', ev => {
+        if (ev.target.value && !ev.target.value.startsWith('(Video terunggah:')) {
+          pendingFile = null;
+          pendingSrc = ev.target.value.trim();
+          document.getElementById('sb-vid-preview').src = pendingSrc;
+        }
+      });
+      document.getElementById('sb-save-vid').onclick = async () => {
+        const edits = getEdits();
+        if (pendingFile) {
+          const idbKey = `vid-edit-${selectedEditId}`;
+          await saveVideoBlob(idbKey, pendingFile);
+          delete blobUrlCache[idbKey];
+          const url = await getVideoBlobUrl(idbKey);
+          edits[selectedEditId] = { type: 'video', idbKey };
+          if (saveEdits(edits)) {
+            el.src = url;
+            closeSidebar();
+            showToast('Video berhasil diganti.');
+          }
+        } else {
+          edits[selectedEditId] = { type: 'video', src: pendingSrc };
+          if (saveEdits(edits)) {
+            el.src = pendingSrc;
+            closeSidebar();
+            showToast('Video berhasil diganti.');
+          }
+        }
+      };
+      document.getElementById('sb-del-vid').onclick = () => {
+        if (!confirm('Hapus video ini dari tampilan?')) return;
+        const edits = getEdits();
+        edits[selectedEditId] = { type: 'video', deleted: true };
+        saveEdits(edits);
+        applySavedEdits();
+        closeSidebar();
+        showToast('Video berhasil dihapus.');
+      };
     } else {
       title.textContent = 'Edit Teks Konten';
       const isLink = el.tagName === 'A';
@@ -537,7 +711,7 @@
 
   function openAddMediaSidebar() {
     const sidebar = document.getElementById('admin-sidebar');
-    document.getElementById('sidebar-title').textContent = 'Tambah Gambar Baru';
+    document.getElementById('sidebar-title').textContent = 'Tambah Media (Foto / Video)';
     const body = document.getElementById('sidebar-body');
     sidebar.classList.remove('translate-x-full');
     document.body.classList.add('admin-sidebar-open');
@@ -549,38 +723,72 @@
           <select id="add-media-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-soft border border-black/10 text-xs">
             <option value="photos">Client Kami — Foto Dokumentasi</option>
             <option value="posters">Client Kami — Poster Promo</option>
+            <option value="videos">Client Kami — Video Unit & Serah Terima</option>
           </select>
         </div>
         <div>
-          <label class="block font-semibold text-ink mb-1.5">Upload Gambar</label>
+          <label class="block font-semibold text-ink mb-1.5">Upload File (Foto atau Video MP4)</label>
           <input id="add-media-file" type="file" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#111111] file:text-white file:text-xs file:cursor-pointer" />
         </div>
         <div id="add-media-preview-wrap" class="hidden rounded-2xl overflow-hidden border border-black/10 bg-soft p-2">
-          <img id="add-media-preview" src="" class="w-full h-auto rounded-xl block" />
+          <img id="add-media-preview-img" src="" class="hidden w-full h-auto rounded-xl" />
+          <video id="add-media-preview-vid" src="" controls playsinline class="hidden w-full h-auto rounded-xl bg-black"></video>
         </div>
         <button id="add-media-submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-full">Tambahkan ke Website</button>
       </div>
     `;
 
     let uploadedSrc = null;
-    document.getElementById('add-media-file').addEventListener('change', async ev => {
-      if (ev.target.files[0]) {
-        uploadedSrc = await compressImageFile(ev.target.files[0]);
-        document.getElementById('add-media-preview').src = uploadedSrc;
-        document.getElementById('add-media-preview-wrap').classList.remove('hidden');
+    let uploadedVideoFile = null;
+    const catSelect = document.getElementById('add-media-cat');
+    const fileInput = document.getElementById('add-media-file');
+
+    catSelect.addEventListener('change', () => {
+      uploadedSrc = null;
+      uploadedVideoFile = null;
+      fileInput.value = '';
+      fileInput.accept = catSelect.value === 'videos' ? 'video/*' : 'image/*';
+      document.getElementById('add-media-preview-wrap').classList.add('hidden');
+    });
+
+    fileInput.addEventListener('change', async ev => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const wrap = document.getElementById('add-media-preview-wrap');
+      const imgPrev = document.getElementById('add-media-preview-img');
+      const vidPrev = document.getElementById('add-media-preview-vid');
+      wrap.classList.remove('hidden');
+
+      if (catSelect.value === 'videos') {
+        uploadedVideoFile = f;
+        vidPrev.src = URL.createObjectURL(f);
+        vidPrev.classList.remove('hidden');
+        imgPrev.classList.add('hidden');
+      } else {
+        uploadedSrc = await compressImageFile(f);
+        imgPrev.src = uploadedSrc;
+        imgPrev.classList.remove('hidden');
+        vidPrev.classList.add('hidden');
       }
     });
 
-    document.getElementById('add-media-submit').onclick = () => {
-      if (!uploadedSrc) { alert('Pilih file gambar terlebih dahulu.'); return; }
-      const cat = document.getElementById('add-media-cat').value;
+    document.getElementById('add-media-submit').onclick = async () => {
+      const cat = catSelect.value;
       const data = getCustomClients();
-      data[cat].unshift({ src: uploadedSrc, caption: 'Upload Admin' });
+      if (cat === 'videos') {
+        if (!uploadedVideoFile) { alert('Pilih file video terlebih dahulu.'); return; }
+        const idbKey = `custom-vid-${Date.now()}`;
+        await saveVideoBlob(idbKey, uploadedVideoFile);
+        data.videos.unshift({ idbKey, caption: uploadedVideoFile.name });
+      } else {
+        if (!uploadedSrc) { alert('Pilih file gambar terlebih dahulu.'); return; }
+        data[cat].unshift({ src: uploadedSrc, caption: 'Upload Admin' });
+      }
       if (saveCustomClients(data)) {
-        renderCustomClientMedia();
+        await renderCustomClientMedia();
         closeSidebar();
         if (typeof navigateTo === 'function') navigateTo('client-kami');
-        showToast('Gambar baru berhasil ditambahkan!');
+        showToast(`${cat === 'videos' ? 'Video' : 'Gambar'} baru berhasil ditambahkan!`);
       }
     };
   }
@@ -623,10 +831,11 @@
       document.getElementById('acc-msg').className = 'hidden';
       document.getElementById('admin-account-modal').classList.remove('hidden');
     },
-    resetAll() {
-      if (!confirm('Reset semua perubahan teks & gambar kembali ke bawaan awal?')) return;
+    async resetAll() {
+      if (!confirm('Reset semua perubahan teks, gambar & video kembali ke bawaan awal?')) return;
       localStorage.removeItem(KEYS.EDITS);
       localStorage.removeItem(KEYS.CLIENT_CUSTOM);
+      await clearAllVideoBlobs();
       window.location.reload();
     },
     logout() {
