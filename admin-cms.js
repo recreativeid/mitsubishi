@@ -232,11 +232,11 @@
           <form id="admin-login-form" class="space-y-4">
             <div>
               <label class="block text-xs font-medium text-ink mb-1.5">Username</label>
-              <input id="adm-user" type="text" required placeholder="admin" class="w-full px-4 py-3 rounded-xl bg-soft border border-black/10 text-sm focus:outline-none focus:border-ink" />
+              <input id="adm-user" type="text" required autocomplete="off" placeholder="Masukkan username" class="w-full px-4 py-3 rounded-xl bg-soft border border-black/10 text-sm focus:outline-none focus:border-ink" />
             </div>
             <div>
               <label class="block text-xs font-medium text-ink mb-1.5">Password</label>
-              <input id="adm-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-soft border border-black/10 text-sm focus:outline-none focus:border-ink" />
+              <input id="adm-pass" type="password" required autocomplete="off" placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl bg-soft border border-black/10 text-sm focus:outline-none focus:border-ink" />
             </div>
             <p id="adm-login-err" class="hidden text-xs text-red-600 font-medium"></p>
             <button type="submit" class="w-full bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium py-3.5 rounded-full transition-colors">
