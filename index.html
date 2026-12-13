@@ -1187,7 +1187,8 @@
       const wordEl = document.getElementById('loader-word');
       const logoEl = document.getElementById('loader-logo');
 
-      if (!loader || typeof gsap === 'undefined' || document.body.classList.contains('no-animations')) {
+      const isAdminUrl = window.location.hash === '#admin' || window.location.search.includes('admin');
+      if (!loader || typeof gsap === 'undefined' || document.body.classList.contains('no-animations') || isAdminUrl) {
         if (loader) loader.remove();
         return;
       }
@@ -1242,5 +1243,6 @@
     handleHashChange();
     runOpeningLoader();
   </script>
+  <script src="admin-cms.js"></script>
 </body>
 </html>
