@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MITSUBISHI HABIB PEKANBARU — PT. Dipo International Pahala Otomotif</title>
+  <meta name="description" content="Dealer Resmi Mitsubishi Pekanbaru & Riau. Konsultasi pembelian, simulasi kredit lengkap, promo cuci gudang, trade-in, dan test drive bersama Habib Mustofa, A.Md." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="data-kredit.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            canvas: '#F3F4F6',
+            surface: '#FFFFFF',
+            soft: '#F9FAFB',
+            ink: '#111827',
+            muted: '#6B7280',
+            mitsu: '#E60012',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      background-color: #F3F4F6;
+      color: #111827;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bento-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 24, 39, 0.06);
+      box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    .bento-soft {
+      background: #F9FAFB;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Scroll Blur Reveal (Naik & Turun) */
+    .scroll-blur {
+      transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: filter, opacity, transform;
+    }
+    body:not(.no-animations) .scroll-blur.is-blurred {
+      filter: blur(8px);
+      opacity: 0.35;
+      transform: translateY(14px) scale(0.985);
+    }
+    body:not(.no-animations) .scroll-blur.is-visible {
+      filter: blur(0px);
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.no-animations *,
+    body.no-animations *::before,
+    body.no-animations *::after {
+      animation: none !important;
+      transition: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    body.no-animations .scroll-blur { opacity: 1 !important; }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 30px -10px rgba(17, 24, 39, 0.08);
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+  </style>
+</head>
+<body class="antialiased selection:bg-ink selection:text-white">
+
+  <!-- OPENING GSAP WORD-LOADER PRELOADER -->
+  <div id="opening-loader" class="fixed inset-0 z-[100] bg-[#F3F4F6] flex flex-col items-center justify-center px-6">
+    <div class="relative w-full max-w-md h-24 flex items-center justify-center">
+      <!-- Step 1: Transparent Horizontal Mitsubishi Logo -->
+      <img id="loader-logo" src="assets/logo-mitsubishi-horizontal.png" alt="Mitsubishi Motors"
+           class="absolute h-14 sm:h-16 w-auto object-contain opacity-0" />
+      <!-- Step 2: MITSUBISHI MOTORS Character-by-Character WordLoader -->
+      <div id="loader-word" class="absolute flex items-center justify-center gap-x-[0.18em] text-xl sm:text-3xl font-bold tracking-[0.18em] text-[#111827] uppercase select-none"></div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION (Fixed Glassmorphism — Tetap Nempel Saat Scroll) -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#beranda" onclick="navigateTo('beranda')" class="flex items-center shrink-0">
+        <img src="assets/logo-mitsubishi-horizontal.png" alt="Mitsubishi Motors" class="h-9 sm:h-11 w-auto object-contain shrink-0" />
+      </a>
+
+      <!-- Desktop Menu (8 Dedicated Pages — Galeri dipindah ke Mobil & Kontak, ditambah Simulasi Kredit) -->
+      <nav class="hidden xl:flex items-center gap-5 text-[13px] font-medium text-muted">
+        <a href="#beranda" data-nav="beranda" class="nav-link hover:text-ink transition-colors">Beranda</a>
+        <a href="#mobil" data-nav="mobil" class="nav-link hover:text-ink transition-colors">Mobil</a>
+        <a href="#simulasi-kredit" data-nav="simulasi-kredit" class="nav-link hover:text-ink transition-colors">Simulasi Kredit</a>
+        <a href="#promo" data-nav="promo" class="nav-link hover:text-ink transition-colors">Promo</a>
+        <a href="#test-drive" data-nav="test-drive" class="nav-link hover:text-ink transition-colors">Test Drive</a>
+        <a href="#tentang-kami" data-nav="tentang-kami" class="nav-link hover:text-ink transition-colors">Tentang Kami</a>
+        <a href="#client-kami" data-nav="client-kami" class="nav-link hover:text-ink transition-colors">Client Kami</a>
+        <a href="#kontak" data-nav="kontak" class="nav-link hover:text-ink transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="anim-toggle-btn" onclick="toggleAnimations()" title="Aktifkan / Nonaktifkan Animasi Scroll Blur"
+                class="inline-flex items-center gap-1.5 bg-white hover:bg-soft border border-black/10 text-ink text-[11px] font-medium px-2.5 sm:px-3 py-2 rounded-full transition-colors">
+          <i id="anim-toggle-icon" data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="anim-toggle-label" class="hidden sm:inline">Animasi: ON</span>
+        </button>
+
+        <a href="https://wa.me/6281267217898?text=Halo%20Habib%20Mitsubishi%20Pekanbaru,%20saya%20ingin%20konsultasi%20pembelian%20unit%20Mitsubishi." target="_blank"
+           class="hidden md:inline-flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-4 py-2.5 rounded-full transition-colors">
+          <span>Konsultasi WA</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.75]"></i>
+        </a>
+
+        <button id="mobile-menu-btn" class="xl:hidden w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-ink" aria-label="Buka Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer (Thumb-Friendly) -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-black/5 px-4 py-4 space-y-1.5 text-sm font-medium text-muted shadow-lg">
+      <a href="#beranda" data-nav="beranda" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Beranda</a>
+      <a href="#mobil" data-nav="mobil" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Mobil</a>
+      <a href="#simulasi-kredit" data-nav="simulasi-kredit" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Simulasi Kredit (PDF)</a>
+      <a href="#promo" data-nav="promo" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Promo</a>
+      <a href="#test-drive" data-nav="test-drive" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Test Drive</a>
+      <a href="#tentang-kami" data-nav="tentang-kami" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Tentang Kami</a>
+      <a href="#client-kami" data-nav="client-kami" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Client Kami</a>
+      <a href="#kontak" data-nav="kontak" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Kontak</a>
+      <div class="pt-2">
+        <a href="https://wa.me/6281267217898" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-[#111111] text-white text-xs font-medium py-3 rounded-full">
+          <span>Konsultasi WA · 0812-6721-7898</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-8 sm:pb-12 min-h-[75vh]">
+
+    <!-- ==================== PAGE 1: 01 — BERANDA ==================== -->
+    <section id="page-beranda" data-page="beranda" class="page-view active space-y-8 sm:space-y-14">
+
+      <!-- HERO CARD -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-10 lg:p-12 overflow-hidden scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-soft border border-black/5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold text-ink">
+              <span class="w-2 h-2 rounded-full bg-mitsu"></span>
+              <span>DRIVE YOUR AMBITION.</span>
+            </div>
+
+            <h1 class="text-[2rem] sm:text-5xl lg:text-[3.4rem] font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
+              Temukan Mitsubishi <br class="hidden sm:block" />untuk perjalanan Anda.
+            </h1>
+
+            <p class="text-[13px] sm:text-base text-muted leading-relaxed max-w-xl">
+              Jelajahi kendaraan Mitsubishi dengan desain modern, performa andal, dan teknologi yang siap menemani setiap perjalanan Anda.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+              <a href="#mobil" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium px-6 py-3.5 rounded-full transition-colors">
+                <span>LIHAT MOBIL</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib%20Mustofa,%20saya%20ingin%20konsultasi%20Mitsubishi%20Pekanbaru" target="_blank"
+                 class="inline-flex items-center justify-center gap-2 bg-soft hover:bg-zinc-200/70 border border-black/5 text-ink text-xs sm:text-sm font-medium px-6 py-3.5 rounded-full transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                <span>KONSULTASI WHATSAPP</span>
+              </a>
+            </div>
+
+            <p class="text-[11px] sm:text-xs text-muted pt-1">
+              Tersedia konsultasi pembelian, simulasi kredit, promo, trade-in, dan test drive Mitsubishi di Pekanbaru & Riau.
+            </p>
+          </div>
+
+          <!-- Hero Studio Slideshow Banner -->
+          <div class="lg:col-span-6 space-y-2.5">
+            <div id="hero-slider" class="relative rounded-2xl overflow-hidden bg-[#F3F4F6] border border-black/5 aspect-[16/10]">
+              <div id="hero-track" class="flex w-full h-full transition-transform duration-500 ease-out">
+                <div class="w-full h-full shrink-0 relative">
+                  <img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
+                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW XFORCE</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Infinite Xcitement · Mulai Rp390 Juta</p></div>
+                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                  </div>
+                </div>
+                <div class="w-full h-full shrink-0 relative">
+                  <img src="assets/cars/destinator-studio.jpg" alt="New Destinator" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
+                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW DESTINATOR</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Premium Family SUV · Mulai Rp406 Jutaan</p></div>
+                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                  </div>
+                </div>
+                <div class="w-full h-full shrink-0 relative">
+                  <img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
+                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW PAJERO SPORT</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Live the Adventure · Mulai Rp622 Jutaan</p></div>
+                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                  </div>
+                </div>
+                <div class="w-full h-full shrink-0 relative">
+                  <img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
+                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW XPANDER CROSS</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Adventure Meets Comfort · Mulai Rp394 Jutaan</p></div>
+                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                  </div>
+                </div>
+              </div>
+              <button onclick="moveHeroSlide(-1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-ink flex items-center justify-center shadow-sm" aria-label="Slide Sebelumnya"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button onclick="moveHeroSlide(1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-ink flex items-center justify-center shadow-sm" aria-label="Slide Berikutnya"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex items-center justify-between px-1">
+              <div class="flex gap-1.5" id="hero-dots">
+                <button onclick="goToHeroSlide(0)" class="h-1.5 w-6 rounded-full bg-ink transition-all"></button>
+                <button onclick="goToHeroSlide(1)" class="h-1.5 w-2 rounded-full bg-zinc-300 transition-all"></button>
+                <button onclick="goToHeroSlide(2)" class="h-1.5 w-2 rounded-full bg-zinc-300 transition-all"></button>
+                <button onclick="goToHeroSlide(3)" class="h-1.5 w-2 rounded-full bg-zinc-300 transition-all"></button>
+              </div>
+              <span class="text-[10px] sm:text-[11px] text-muted">PT. Dipo International Pahala Otomotif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PINTASAN MENU (Mobile Horizontal / Grid Compact) -->
+        <div class="mt-7 sm:mt-9 pt-6 sm:pt-7 border-t border-black/5">
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-muted font-medium mb-3">Pintasan Menu</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5">
+            <a href="#mobil" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="car" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Mobil</span></a>
+            <a href="#simulasi-kredit" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="calculator" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink truncate">Kredit PDF</span></a>
+            <a href="#promo" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="percent" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Promo</span></a>
+            <a href="#test-drive" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="gauge" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Test Drive</span></a>
+            <a href="#tentang-kami" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="building-2" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink truncate">Tentang Kami</span></a>
+            <a href="#client-kami" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="users" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink truncate">Client Kami</span></a>
+            <a href="#kontak" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors col-span-2 sm:col-span-1"><i data-lucide="phone-call" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Kontak</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK INFO -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 scroll-blur">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 mb-5">
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">Mitsubishi Pekanbaru</p>
+          <p class="text-sm font-medium text-ink">Pilihan kendaraan untuk setiap kebutuhan.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bento-soft rounded-2xl p-4 space-y-1.5"><div class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-ink"><i data-lucide="mountain" class="w-4 h-4 stroke-[1.5]"></i></div><h3 class="text-sm font-semibold text-ink pt-1">SUV</h3><p class="text-xs text-muted leading-relaxed">Performa, kenyamanan, dan karakter tangguh untuk perjalanan lebih jauh.</p></div>
+          <div class="bento-soft rounded-2xl p-4 space-y-1.5"><div class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-ink"><i data-lucide="users" class="w-4 h-4 stroke-[1.5]"></i></div><h3 class="text-sm font-semibold text-ink pt-1">MPV</h3><p class="text-xs text-muted leading-relaxed">Kabin lega dan nyaman untuk kebutuhan keluarga maupun aktivitas harian.</p></div>
+          <div class="bento-soft rounded-2xl p-4 space-y-1.5"><div class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-ink"><i data-lucide="zap" class="w-4 h-4 stroke-[1.5]"></i></div><h3 class="text-sm font-semibold text-ink pt-1">Hybrid</h3><p class="text-xs text-muted leading-relaxed">Teknologi elektrifikasi untuk pengalaman berkendara yang lebih modern.</p></div>
+          <div class="bento-soft rounded-2xl p-4 space-y-1.5"><div class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-ink"><i data-lucide="calculator" class="w-4 h-4 stroke-[1.5]"></i></div><h3 class="text-sm font-semibold text-ink pt-1">Konsultasi Kredit</h3><p class="text-xs text-muted leading-relaxed">Dapatkan pilihan DP dan tenor sesuai kebutuhan Anda.</p></div>
+        </div>
+      </div>
+
+      <!-- PILIH MITSUBISHI ANDA -->
+      <div class="space-y-5 sm:space-y-6 scroll-blur">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">PILIH MITSUBISHI ANDA</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink mt-1">Built for every journey.</h2>
+          </div>
+          <a href="#mobil" class="text-xs font-medium text-ink hover:text-muted inline-flex items-center gap-1.5"><span>Buka Halaman Mobil</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/destinator-studio.jpg" alt="New Destinator" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Premium Family SUV</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW DESTINATOR</h3><p class="text-xs text-muted leading-relaxed mt-2">Kenyamanan luas, desain berkelas, dan karakter SUV untuk perjalanan keluarga yang lebih istimewa.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp406 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Live the Adventure</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW PAJERO SPORT</h3><p class="text-xs text-muted leading-relaxed mt-2">SUV dengan karakter kuat, tampilan premium, dan kemampuan yang siap menemani perjalanan bisnis maupun petualangan.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp622 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Infinite Xcitement</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW XFORCE</h3><p class="text-xs text-muted leading-relaxed mt-2">Compact SUV dengan desain futuristik, kabin modern, dan kenyamanan untuk mobilitas urban.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between gap-2"><div class="text-[11px] text-muted leading-snug"><p>Exceed <strong class="text-ink">Rp390 Juta</strong></p><p>Ultimate <strong class="text-ink">Rp402 Juta</strong> · HEV <strong class="text-ink">Rp447 Juta</strong></p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full shrink-0">LIHAT XFORCE</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Rise to Your Life's Adventure</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW XPANDER CROSS</h3><p class="text-xs text-muted leading-relaxed mt-2">Kombinasi kenyamanan MPV dengan tampilan SUV yang lebih berani.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp394 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/xpander-studio.jpg" alt="New Xpander" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Your Next Generation MPV</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW XPANDER</h3><p class="text-xs text-muted leading-relaxed mt-2">Ruang kabin nyaman dan fleksibel untuk keluarga Indonesia.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp327 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-[#111111] text-white flex flex-col justify-between">
+            <div class="space-y-3"><p class="text-[11px] uppercase tracking-[0.14em] text-zinc-400 font-medium">YOUR MITSUBISHI.</p><h3 class="text-2xl font-semibold tracking-tight">Your way.</h3><p class="text-xs text-zinc-300 leading-relaxed">Tidak yakin memilih model yang tepat? Ceritakan kebutuhan Anda kepada kami. Kami akan membantu memilih kendaraan berdasarkan budget, kebutuhan keluarga, penggunaan harian, maupun kebutuhan bisnis.</p></div>
+            <div class="pt-5"><a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20konsultasi%20memilih%20unit%20Mitsubishi" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-white text-ink hover:bg-zinc-100 text-xs font-semibold px-5 py-3 rounded-full"><span>KONSULTASI SEKARANG</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANNER VISUAL AJAKAN HUBUNGI -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl overflow-hidden scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-5 sm:p-10 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft border border-black/5 text-[11px] font-medium text-ink"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Layanan Konsultasi Langsung · Pekanbaru & Riau</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink leading-tight">Siap Punya Mitsubishi Baru?<br />Hubungi Habib Mustofa Sekarang.</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Dapatkan hitungan DP ringan, promo cuci gudang terbaru, tukar tambah mobil lama, dan jadwal test drive langsung ke lokasi Anda.</p>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib%20Mustofa,%20saya%20tertarik%20promo%20Mitsubishi%20Pekanbaru" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-6 py-3 rounded-full"><span>HUBUNGI 0812-6721-7898</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+              <a href="#simulasi-kredit" class="inline-flex items-center justify-center gap-2 bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full hover:bg-zinc-200/70"><span>SIMULASI KREDIT PDF</span></a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 h-full min-h-[220px] sm:min-h-[260px] bg-soft">
+            <img src="assets/cars/destinator-studio.jpg" alt="Hubungi Mitsubishi Habib Pekanbaru" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      <!-- THE NEW XFORCE SPOTLIGHT -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-medium">THE NEW XFORCE</p>
+            <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink leading-[1.1]">Designed for <br />modern mobility.</h2>
+            <p class="text-[13px] sm:text-sm text-muted leading-relaxed">Garis desain dinamis, interior modern, serta karakter SUV yang cocok untuk aktivitas harian hingga perjalanan akhir pekan.</p>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+              <div class="bento-soft rounded-xl sm:rounded-2xl p-3 sm:p-4"><p class="text-xl sm:text-3xl font-semibold text-ink tabular-nums">447</p><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">JUTAAN</p><p class="text-[11px] sm:text-xs text-ink font-medium mt-1">Xforce HEV</p></div>
+              <div class="bento-soft rounded-xl sm:rounded-2xl p-3 sm:p-4"><p class="text-xl sm:text-3xl font-semibold text-ink tabular-nums">402</p><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">JUTAAN</p><p class="text-[11px] sm:text-xs text-ink font-medium mt-1">Xforce Ultimate</p></div>
+              <div class="bento-soft rounded-xl sm:rounded-2xl p-3 sm:p-4"><p class="text-xl sm:text-3xl font-semibold text-ink tabular-nums">390</p><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">JUTAAN</p><p class="text-[11px] sm:text-xs text-ink font-medium mt-1">Xforce Exceed</p></div>
+            </div>
+            <div class="pt-1"><a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20konsultasi%20New%20Xforce" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-6 py-3 rounded-full"><span>KONSULTASI XFORCE</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a></div>
+            <p class="text-[11px] text-muted">Harga merupakan referensi dari materi program yang tersedia dan dapat berubah. Hubungi sales untuk harga, diskon, stok, dan program terbaru.</p>
+          </div>
+          <div class="lg:col-span-6"><div class="rounded-2xl overflow-hidden bg-soft border border-black/5 aspect-[16/10]"><img src="assets/cars/xforce-studio.jpg" alt="The New Xforce" class="w-full h-full object-cover" /></div></div>
+        </div>
+      </div>
+
+      <!-- WHY MITSUBISHI + PROMO HIGHLIGHT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 scroll-blur">
+        <div class="lg:col-span-7 bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5">
+          <div><p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">WHY MITSUBISHI</p><h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink mt-1">Confidence in every journey.</h2></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bento-soft rounded-2xl p-4 space-y-1.5"><h4 class="text-sm font-semibold text-ink">Kendaraan Berkualitas</h4><p class="text-xs text-muted leading-relaxed">Pilihan kendaraan Mitsubishi dengan karakter desain, performa, dan kenyamanan sesuai berbagai kebutuhan.</p></div>
+            <div class="bento-soft rounded-2xl p-4 space-y-1.5"><h4 class="text-sm font-semibold text-ink">Konsultasi Personal</h4><p class="text-xs text-muted leading-relaxed">Dibantu langsung oleh Habib Mustofa, A.Md. mulai dari memilih tipe kendaraan hingga proses pembelian.</p></div>
+            <div class="bento-soft rounded-2xl p-4 space-y-1.5"><h4 class="text-sm font-semibold text-ink">Simulasi Kredit</h4><p class="text-xs text-muted leading-relaxed">Konsultasikan DP, tenor, angsuran, dan program pembiayaan yang sesuai kebutuhan.</p></div>
+            <div class="bento-soft rounded-2xl p-4 space-y-1.5"><h4 class="text-sm font-semibold text-ink">Test Drive</h4><p class="text-xs text-muted leading-relaxed">Rasakan langsung pengalaman berkendara Mitsubishi sebelum menentukan pilihan.</p></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div><p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">PROMO HIGHLIGHT</p><h2 class="text-2xl font-semibold tracking-[-0.025em] text-ink mt-1">More possibilities.<br />Easier ownership.</h2></div>
+            <ul class="space-y-2.5 text-xs text-muted">
+              <li><strong class="text-ink">DP Ringan:</strong> Pilihan uang muka sesuai program pembiayaan.</li>
+              <li><strong class="text-ink">Angsuran Ringan:</strong> Berbagai pilihan tenor untuk menyesuaikan budget bulanan.</li>
+              <li><strong class="text-ink">Program Bunga Spesial:</strong> Program pembiayaan tertentu tersedia sesuai periode dan ketentuan yang berlaku.</li>
+              <li><strong class="text-ink">Trade-In:</strong> Konsultasikan kendaraan lama Anda untuk membantu proses pembelian Mitsubishi baru.</li>
+            </ul>
+          </div>
+          <a href="#promo" class="w-full inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-5 py-3 rounded-full"><span>LIHAT PROMO</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+        </div>
+      </div>
+
+      <!-- TEST DRIVE TEASER + FULL-RATIO VIDEO 1 + SALES CONSULTANT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch scroll-blur">
+        <div class="lg:col-span-7 bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+            <div class="sm:col-span-6 space-y-4">
+              <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">TEST DRIVE</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink leading-tight">Feel it <br />before you choose it.</h2>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">Melihat spesifikasi saja belum cukup. Rasakan posisi berkendara, kenyamanan kabin, respons kendaraan, dan karakter Mitsubishi pilihan Anda secara langsung.</p>
+              <div class="space-y-2 pt-1">
+                <a href="#test-drive" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-5 py-3 rounded-full"><span>BOOK A TEST DRIVE</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                <p class="text-xs text-muted">WhatsApp: <strong class="text-ink">0812-6721-7898</strong></p>
+              </div>
+            </div>
+            <div class="sm:col-span-6"><div class="rounded-2xl overflow-hidden bg-black border border-black/5"><video src="assets/video/vid-1.mp4" controls playsinline class="w-full h-auto block"></video></div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div><p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">SALES CONSULTANT</p><h2 class="text-2xl font-semibold tracking-[-0.025em] text-ink mt-1">Your Mitsubishi personal consultant.</h2></div>
+            <div class="bento-soft rounded-2xl p-4"><p class="text-base font-semibold text-ink">HABIB MUSTOFA, A.Md.</p><p class="text-xs text-muted">Sales Consultant Mitsubishi Pekanbaru</p><p class="text-xs text-muted">PT. Dipo International Pahala Otomotif</p></div>
+            <div>
+              <p class="text-xs font-medium text-ink mb-2">Membantu Anda untuk:</p>
+              <div class="grid grid-cols-2 gap-1.5 text-xs text-muted"><span>✓ Informasi kendaraan</span><span>✓ Harga & promo</span><span>✓ Simulasi kredit</span><span>✓ Pembelian cash / kredit</span><span>✓ Test drive</span><span>✓ Informasi stok</span><span>✓ Trade-in</span><span>✓ Konsultasi pembelian</span></div>
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-black/5 flex items-center justify-between gap-3">
+            <div><p class="text-[11px] text-muted">WhatsApp</p><p class="text-sm font-semibold text-ink">0812-6721-7898</p></div>
+            <a href="https://wa.me/6281267217898?text=Halo%20Habib%20Mustofa,%20saya%20ingin%20konsultasi%20Mitsubishi" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-5 py-2.5 rounded-full"><span>CHAT HABIB</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: 02 — MOBIL (+ MITSUBISHI IN EVERY DETAIL) ==================== -->
+    <section id="page-mobil" data-page="mobil" class="page-view space-y-8 sm:space-y-10">
+      <div class="max-w-2xl scroll-blur">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">02 — MOBIL</p>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Find the Mitsubishi made for you.</h2>
+        <p class="text-[13px] sm:text-sm text-muted mt-2">Seluruh jajaran kendaraan Mitsubishi pada program resmi Dipo Star Finance, lengkap dengan pilihan varian dan harga referensi.</p>
+      </div>
+
+      <div class="space-y-5 sm:space-y-6">
+        <!-- DESTINATOR -->
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center scroll-blur">
+          <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/destinator-studio.jpg" alt="Mitsubishi Destinator" class="w-full h-full object-cover" /></div>
+          <div class="lg:col-span-7 space-y-4">
+            <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">DESTINATOR</p><h3 class="text-xl sm:text-2xl font-semibold text-ink">Make every destination meaningful.</h3><p class="text-xs sm:text-sm text-muted mt-1">SUV keluarga dengan desain premium dan ruang kabin yang dirancang untuk kenyamanan perjalanan.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>55th Anniversary Edition</span><strong class="text-ink tabular-nums shrink-0">Rp528.500.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Ultimate Premium</span><strong class="text-ink tabular-nums shrink-0">Rp523.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Ultimate</span><strong class="text-ink tabular-nums shrink-0">Rp492.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Exceed</span><strong class="text-ink tabular-nums shrink-0">Rp435.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>GLS</span><strong class="text-ink tabular-nums shrink-0">Rp406.000.000</strong></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20Mitsubishi%20Destinator" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA DESTINATOR</a>
+              <a href="#simulasi-kredit" class="inline-flex justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">LIHAT SIMULASI KREDIT</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW PAJERO SPORT -->
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center scroll-blur">
+          <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" /></div>
+          <div class="lg:col-span-7 space-y-4">
+            <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW PAJERO SPORT</p><h3 class="text-xl sm:text-2xl font-semibold text-ink">Born for adventure.</h3><p class="text-xs sm:text-sm text-muted mt-1">Desain tegas dan karakter premium untuk Anda yang menginginkan SUV dengan presence kuat.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Dakar Ultimate 4x4 AT</span><strong class="text-ink tabular-nums shrink-0">Rp812.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Dakar Ultimate 4x2 AT</span><strong class="text-ink tabular-nums shrink-0">Rp747.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Dakar 4x2 AT</span><strong class="text-ink tabular-nums shrink-0">Rp700.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>GLX 4x4 MT</span><strong class="text-ink tabular-nums shrink-0">Rp650.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Exceed 4x2 AT</span><strong class="text-ink tabular-nums shrink-0">Rp637.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Exceed 4x2 MT</span><strong class="text-ink tabular-nums shrink-0">Rp622.000.000</strong></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Pajero%20Sport" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA PAJERO SPORT</a>
+              <a href="#simulasi-kredit" class="inline-flex justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">LIHAT SIMULASI KREDIT</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW XFORCE -->
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center scroll-blur">
+          <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" /></div>
+          <div class="lg:col-span-7 space-y-4">
+            <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW XFORCE & HEV</p><h3 class="text-xl sm:text-2xl font-semibold text-ink">Urban confidence, redefined.</h3><p class="text-xs sm:text-sm text-muted mt-1">Compact SUV dengan tampilan futuristik dan karakter modern untuk mobilitas perkotaan.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="bento-soft rounded-xl px-4 py-3"><p class="text-muted">Xforce HEV</p><strong class="text-ink text-sm tabular-nums">Rp447.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-4 py-3"><p class="text-muted">Xforce Ultimate</p><strong class="text-ink text-sm tabular-nums">Rp402.000.000</strong></div>
+              <div class="bento-soft rounded-xl px-4 py-3"><p class="text-muted">Xforce Exceed</p><strong class="text-ink text-sm tabular-nums">Rp390.000.000</strong></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Xforce" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA XFORCE</a>
+              <a href="#simulasi-kredit" class="inline-flex justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">LIHAT SIMULASI KREDIT</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW XPANDER CROSS & NEW XPANDER -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 scroll-blur">
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" /></div>
+              <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW XPANDER CROSS</p><h3 class="text-xl font-semibold text-ink">Adventure meets comfort.</h3><p class="text-xs text-muted mt-1">Kenyamanan keluarga dengan tampilan SUV yang lebih sporty.</p></div>
+              <div class="space-y-2 text-xs">
+                <div class="bento-soft rounded-xl px-4 py-2.5 flex justify-between"><span>Xpander Cross CVT Premium</span><strong class="text-ink tabular-nums">Rp426.500.000</strong></div>
+                <div class="bento-soft rounded-xl px-4 py-2.5 flex justify-between"><span>Xpander Cross MT</span><strong class="text-ink tabular-nums">Rp394.000.000</strong></div>
+              </div>
+            </div>
+            <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Xpander%20Cross" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA XPANDER CROSS</a>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/xpander-studio.jpg" alt="New Xpander" class="w-full h-full object-cover" /></div>
+              <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW XPANDER</p><h3 class="text-xl font-semibold text-ink">Space for everything that matters.</h3><p class="text-xs text-muted mt-1">MPV yang dirancang untuk memberikan ruang, kenyamanan, dan fleksibilitas bagi keluarga.</p></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Ultimate CVT</span><strong class="text-ink tabular-nums">Rp401.500.000</strong></div>
+                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Ultimate MT</span><strong class="text-ink tabular-nums">Rp376.000.000</strong></div>
+                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Exceed Tourer CVT</span><strong class="text-ink tabular-nums">Rp352.500.000</strong></div>
+                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Exceed Tourer MT</span><strong class="text-ink tabular-nums">Rp340.500.000</strong></div>
+                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>GLS CVT</span><strong class="text-ink tabular-nums">Rp337.000.000</strong></div>
+                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>GLS MT</span><strong class="text-ink tabular-nums">Rp327.000.000</strong></div>
+              </div>
+            </div>
+            <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Xpander" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA XPANDER</a>
+          </div>
+        </div>
+
+        <!-- DIPINDAHKAN DARI GALERI: MITSUBISHI IN EVERY DETAIL -->
+        <div class="pt-4 space-y-5 scroll-blur">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">DESIGN & CHARACTER</p>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink mt-1">Mitsubishi in every detail.</h3>
+            <p class="text-xs sm:text-sm text-muted mt-1">Temukan lebih dekat desain, interior, teknologi, dan karakter kendaraan Mitsubishi.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div class="bento-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 space-y-3"><div class="rounded-xl sm:rounded-2xl overflow-hidden bg-soft aspect-[4/3]"><img src="assets/cars/destinator-studio.jpg" alt="Exterior" class="w-full h-full object-cover" /></div><div class="px-1"><h4 class="text-xs uppercase tracking-wider font-semibold text-ink">EXTERIOR</h4><p class="text-xs text-muted mt-1">Desain yang menciptakan karakter kuat sejak pandangan pertama.</p></div></div>
+            <div class="bento-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 space-y-3"><div class="rounded-xl sm:rounded-2xl overflow-hidden bg-soft aspect-[4/3]"><img src="assets/cars/interior-editorial.jpg" alt="Interior" class="w-full h-full object-cover" /></div><div class="px-1"><h4 class="text-xs uppercase tracking-wider font-semibold text-ink">INTERIOR</h4><p class="text-xs text-muted mt-1">Ruang yang dirancang untuk kenyamanan pengemudi dan penumpang.</p></div></div>
+            <div class="bento-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 space-y-3"><div class="rounded-xl sm:rounded-2xl overflow-hidden bg-soft aspect-[4/3]"><img src="assets/cars/xpander-cross-studio.jpg" alt="Detail" class="w-full h-full object-cover" /></div><div class="px-1"><h4 class="text-xs uppercase tracking-wider font-semibold text-ink">DETAIL</h4><p class="text-xs text-muted mt-1">Setiap elemen dibuat untuk melengkapi pengalaman berkendara.</p></div></div>
+            <div class="bento-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 space-y-3"><div class="rounded-xl sm:rounded-2xl overflow-hidden bg-soft aspect-[4/3]"><img src="assets/cars/pajero-studio.jpg" alt="Lifestyle" class="w-full h-full object-cover" /></div><div class="px-1"><h4 class="text-xs uppercase tracking-wider font-semibold text-ink">LIFESTYLE</h4><p class="text-xs text-muted mt-1">Mitsubishi untuk perjalanan kota, keluarga, bisnis, hingga petualangan.</p></div></div>
+          </div>
+        </div>
+
+        <!-- VIDEO SECTION (DIPINDAHKAN KE MENU MOBIL) -->
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 scroll-blur">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl overflow-hidden bg-black border border-black/5">
+                <video src="assets/video/vid-2.mp4" controls playsinline class="w-full h-auto block"></video>
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">VIDEO SECTION</p>
+                <h3 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">See it in motion.</h3>
+                <p class="text-[13px] sm:text-sm text-muted mt-2">Saksikan kendaraan Mitsubishi dari lebih dekat — walkaround kendaraan, eksterior, interior, fitur kendaraan, serah terima pelanggan, showroom, test drive, hingga promo sales.</p>
+              </div>
+              <div class="bento-soft rounded-2xl p-5 sm:p-6 space-y-3">
+                <h4 class="text-lg font-semibold text-ink">Tertarik dengan unit ini?</h4>
+                <p class="text-xs sm:text-sm text-muted">Hubungi kami untuk informasi harga, promo dan ketersediaan kendaraan.</p>
+                <p class="text-2xl font-semibold text-ink tabular-nums">0823-9153-9066</p>
+                <div class="pt-1">
+                  <a href="https://wa.me/6282391539066?text=Halo,%20saya%20tertarik%20dengan%20unit%20Mitsubishi%20dari%20video%20website" target="_blank"
+                     class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-6 py-3 rounded-full">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WHATSAPP SEKARANG</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BELUM TAHU PILIH YANG MANA -->
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 scroll-blur">
+          <div class="space-y-2">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">BELUM TAHU PILIH YANG MANA?</p>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink">Let us help you choose.</h3>
+            <p class="text-xs sm:text-sm text-muted">Kirimkan: Budget Anda · DP yang diinginkan · Estimasi angsuran per bulan · Jumlah anggota keluarga · Kebutuhan kendaraan. Kami bantu rekomendasikan pilihan Mitsubishi yang paling sesuai.</p>
+          </div>
+          <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20butuh%20rekomendasi%20mobil%20Mitsubishi%20sesuai%20budget%20saya" target="_blank"
+             class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-6 py-3.5 rounded-full shrink-0">
+            <span>KONSULTASI GRATIS</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: MENU BARU — SIMULASI KREDIT LENGKAP (100% ISIAN 3 PDF) ==================== -->
+    <section id="page-simulasi-kredit" data-page="simulasi-kredit" class="page-view space-y-6 sm:space-y-8">
+      <div class="scroll-blur">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">DATA LENGKAP DIPO STAR FINANCE (PDF)</p>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Simulasi Kredit Lengkap Mitsubishi.</h2>
+        <p class="text-[13px] sm:text-sm text-muted mt-2">Seluruh rincian OTR, Tenor, TDP, dan Angsuran dari 3 brosur paket resmi Dipo Star Finance.</p>
+      </div>
+
+      <!-- Horizontal Scrollable Pill Tabs (Mobile Friendly) -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+        <button onclick="renderPdfTab('xforce')" id="ptab-xforce" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-[#111111] text-white">1. Xforce & HEV (DP 10% / 20% / 55%)</button>
+        <button onclick="renderPdfTab('bunga0')" id="ptab-bunga0" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink">2. Paket Bunga 0% s/d 2 Thn</button>
+        <button onclick="renderPdfTab('bungaRingan')" id="ptab-bungaRingan" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink">3. Paket Bunga Ringan (Tenor s/d 71 Bln)</button>
+      </div>
+
+      <div id="pdf-kredit-container" class="space-y-6">
+        <!-- Populated dynamically by renderPdfTab() -->
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: 03 — PROMO ==================== -->
+    <section id="page-promo" data-page="promo" class="page-view space-y-8 sm:space-y-10">
+      <div class="scroll-blur">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">03 — PROMO & KREDIT</p>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Drive now. Plan it your way.</h2>
+        <p class="text-[13px] sm:text-sm text-muted mt-2">Dapatkan pilihan skema pembelian Mitsubishi dengan DP, tenor, dan angsuran yang dapat disesuaikan dengan kebutuhan.</p>
+      </div>
+
+      <!-- PROMO CUCI GUDANG: Video 3:4 Besar -> Judul Tengah -> 2 Gambar Full Ratio -> Deskripsi -->
+      <div class="space-y-8 sm:space-y-10 scroll-blur">
+        <div class="max-w-lg mx-auto bento-card rounded-2xl sm:rounded-3xl p-3 sm:p-4">
+          <div class="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[3/4] bg-black">
+            <video id="promo-video-main" src="assets/cuci-gudang/promo-3.mp4" autoplay muted loop controls playsinline class="w-full h-[112%] object-cover object-top -translate-y-4"></video>
+            <!-- Tombol Hidupkan / Matikan Suara -->
+            <button type="button" id="promo-sound-btn" onclick="togglePromoSound()" aria-label="Hidupkan atau Matikan Suara"
+                    class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 bg-white/90 hover:bg-white text-ink text-xs font-semibold px-3.5 py-2 rounded-full shadow-md border border-black/10 backdrop-blur-md transition-all">
+              <span id="promo-sound-icon" class="inline-flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+              </span>
+              <span id="promo-sound-label">Hidupkan Suara</span>
+            </button>
+            <a href="https://wa.me/6282391539066?text=Halo,%20saya%20tertarik%20Promo%20Cuci%20Gudang%20Mitsubishi" target="_blank"
+               class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-black/10 px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-xs font-medium text-muted">Info Promo:</span></div>
+              <span class="text-xs sm:text-sm font-bold text-ink tabular-nums">+62 823-9153-9066</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center max-w-xl mx-auto space-y-1.5">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-medium">PROGRAM CUCI GUDANG</p>
+          <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">Penawaran Spesial Akhir Tahun</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-start">
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-3"><img src="assets/cuci-gudang/promo-1.jpeg" alt="Promo Cuci Gudang 1" class="w-full h-auto rounded-xl sm:rounded-2xl block" /></div>
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-3"><img src="assets/cuci-gudang/promo-2.jpeg" alt="Promo Cuci Gudang 2" class="w-full h-auto rounded-xl sm:rounded-2xl block" /></div>
+        </div>
+
+        <div class="max-w-2xl mx-auto text-center space-y-4">
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Dapatkan penawaran terbaik Mitsubishi Pekanbaru mulai dari DP ringan, bunga spesial 0%, tenor fleksibel hingga 7 tahun, cashback menarik, serta layanan tukar tambah unit lama Anda. Stok terbatas selama periode program berlangsung.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-2.5">
+            <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20Promo%20Cuci%20Gudang%20Mitsubishi" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#111111] text-white text-xs font-medium px-6 py-3 rounded-full"><span>Tanya Promo Sekarang</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+            <a href="#simulasi-kredit" class="inline-flex items-center justify-center gap-2 bg-white border border-black/10 text-ink text-xs font-medium px-6 py-3 rounded-full"><span>Lihat Semua Tabel Kredit PDF</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRAM PEMBIAYAAN -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-4 scroll-blur">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-ink">PROGRAM PEMBIAYAAN</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bento-soft rounded-2xl p-4"><strong class="text-ink block mb-1">DP Ringan</strong><span class="text-muted">Solusi untuk Anda yang menginginkan uang muka lebih fleksibel.</span></div>
+          <div class="bento-soft rounded-2xl p-4"><strong class="text-ink block mb-1">Bunga Ringan</strong><span class="text-muted">Program angsuran dengan berbagai pilihan tenor.</span></div>
+          <div class="bento-soft rounded-2xl p-4"><strong class="text-ink block mb-1">Bunga 0%</strong><span class="text-muted">Program tertentu tersedia pada model dan periode tertentu sesuai syarat dan ketentuan leasing.</span></div>
+          <div class="bento-soft rounded-2xl p-4"><strong class="text-ink block mb-1">Balloon Payment</strong><span class="text-muted">Alternatif struktur pembayaran untuk menyesuaikan kebutuhan finansial.</span></div>
+        </div>
+        <div class="pt-4 border-t border-black/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-[11px] text-muted leading-relaxed">Untuk simulasi terbaru: WhatsApp Habib <strong>0812-6721-7898</strong>. Harga, TDP, bunga, angsuran, cashback, diskon, stok unit, dan ketentuan leasing dapat berubah sewaktu-waktu.</p>
+          <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20cek%20promo%20Mitsubishi%20hari%20ini" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-6 py-3 rounded-full shrink-0">CEK PROMO HARI INI</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: 04 — TEST DRIVE ==================== -->
+    <section id="page-test-drive" data-page="test-drive" class="page-view">
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-5 space-y-6">
+            <div><p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">04 — TEST DRIVE</p><h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Don't just see it. Drive it.</h2><p class="text-[13px] sm:text-sm text-muted mt-2">Pilih kendaraan Mitsubishi yang ingin Anda rasakan secara langsung.</p></div>
+            <div class="space-y-4 pt-1">
+              <p class="text-xs uppercase tracking-wider font-semibold text-ink">What happens next?</p>
+              <div class="flex gap-3.5 items-start"><span class="text-xs font-bold text-ink bg-soft border border-black/5 w-8 h-8 rounded-full flex items-center justify-center shrink-0">01</span><div><h4 class="text-sm font-semibold text-ink">Isi Form</h4><p class="text-xs text-muted">Pilih kendaraan dan jadwal yang Anda inginkan.</p></div></div>
+              <div class="flex gap-3.5 items-start"><span class="text-xs font-bold text-ink bg-soft border border-black/5 w-8 h-8 rounded-full flex items-center justify-center shrink-0">02</span><div><h4 class="text-sm font-semibold text-ink">Kami Hubungi</h4><p class="text-xs text-muted">Sales akan menghubungi Anda untuk konfirmasi.</p></div></div>
+              <div class="flex gap-3.5 items-start"><span class="text-xs font-bold text-ink bg-soft border border-black/5 w-8 h-8 rounded-full flex items-center justify-center shrink-0">03</span><div><h4 class="text-sm font-semibold text-ink">Test Drive</h4><p class="text-xs text-muted">Rasakan langsung kendaraan Mitsubishi pilihan Anda.</p></div></div>
+            </div>
+          </div>
+
+          <form onsubmit="submitTestDrive(event)" class="lg:col-span-7 bento-soft rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Nama Lengkap</label><input id="td-nama" type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Nomor WhatsApp</label><input id="td-wa" type="tel" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Pilih Kendaraan</label><select id="td-mobil" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"><option>Mitsubishi Destinator</option><option>Mitsubishi Pajero Sport</option><option>Mitsubishi Xforce</option><option>Mitsubishi Xpander Cross</option><option>Mitsubishi Xpander</option></select></div>
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Tanggal yang Diinginkan</label><input id="td-tgl" type="date" required class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
+            </div>
+            <div><label class="block text-xs font-medium text-ink mb-1.5">Pesan</label><textarea id="td-pesan" rows="3" placeholder="Contoh: Saya ingin test drive Xforce Ultimate." class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"></textarea></div>
+            <button type="submit" class="w-full bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium py-3.5 rounded-full">BOOK A TEST DRIVE</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: 05 — TENTANG KAMI (PROFIL MITSUBISHI, VISI MISI, STATISTIK, 3S & GMAPS) ==================== -->
+    <section id="page-tentang-kami" data-page="tentang-kami" class="page-view space-y-6 sm:space-y-8">
+
+      <!-- 1. Hero Company Profile + Gambar Studio -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 space-y-8 scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft border border-black/5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold text-ink">
+              <span class="w-2 h-2 rounded-full bg-mitsu"></span>
+              <span>05 — TENTANG KAMI · CABANG RIAU PEKANBARU</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink leading-[1.1]">More than selling cars.</h2>
+            <p class="text-[13px] sm:text-sm text-muted leading-relaxed">
+              <strong class="text-ink">Mitsubishi Motors</strong> adalah merek otomotif global asal Jepang yang dikenal dengan ketangguhan rekayasa, inovasi teknologi keselamatan, dan semangat <em>Drive Your Ambition</em>. Di Indonesia, Mitsubishi Motors telah hadir selama lebih dari lima dekade menemani keluarga, pelaku usaha, hingga petualangan lintas Nusantara.
+            </p>
+            <p class="text-[13px] sm:text-sm text-muted leading-relaxed">
+              Untuk wilayah <strong class="text-ink">Riau & Pekanbaru</strong>, kami beroperasi melalui dealer resmi <strong class="text-ink">PT. Dipo International Pahala Otomotif (Dipo Sudirman)</strong>. Bersama Sales Consultant <strong class="text-ink">Habib Mustofa, A.Md.</strong>, kami siap mendampingi Anda mulai dari pemilihan unit, simulasi kredit, tukar tambah, test drive, hingga serah terima kendaraan.
+            </p>
+          </div>
+          <div class="lg:col-span-6 space-y-3">
+            <div class="rounded-2xl overflow-hidden bg-soft border border-black/5 aspect-[16/10]">
+              <img src="assets/cars/pajero-studio.jpg" alt="Mitsubishi Motors Pekanbaru" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Branding Statistics Strip (Indonesia) -->
+        <div class="pt-6 border-t border-black/5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bento-soft rounded-2xl p-4 sm:p-5">
+            <p class="text-2xl sm:text-3xl font-semibold text-ink tabular-nums">2,4+ Juta</p>
+            <p class="text-[11px] sm:text-xs text-muted mt-1">Pelanggan & populasi unit Mitsubishi di Indonesia</p>
+          </div>
+          <div class="bento-soft rounded-2xl p-4 sm:p-5">
+            <p class="text-2xl sm:text-3xl font-semibold text-ink tabular-nums">55+ Tahun</p>
+            <p class="text-[11px] sm:text-xs text-muted mt-1">Hadir & dipercaya di Indonesia sejak 1970</p>
+          </div>
+          <div class="bento-soft rounded-2xl p-4 sm:p-5">
+            <p class="text-2xl sm:text-3xl font-semibold text-ink tabular-nums">300+</p>
+            <p class="text-[11px] sm:text-xs text-muted mt-1">Jaringan dealer & bengkel resmi 3S nasional</p>
+          </div>
+          <div class="bento-soft rounded-2xl p-4 sm:p-5">
+            <p class="text-2xl sm:text-3xl font-semibold text-ink">Riau</p>
+            <p class="text-[11px] sm:text-xs text-muted mt-1">Cabang Resmi Dipo Sudirman Pekanbaru</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Visi & Misi Mitsubishi Motors -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 scroll-blur">
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-soft border border-black/5 flex items-center justify-center text-ink">
+            <i data-lucide="compass" class="w-5 h-5 stroke-[1.5]"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">VISI MITSUBISHI MOTORS</p>
+          <h3 class="text-xl font-semibold text-ink">Mewujudkan Masyarakat Mobilitas yang Lebih Maju.</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Menciptakan masyarakat mobilitas yang senantiasa membangkitkan potensi perjalanan setiap individu melalui inovasi kendaraan yang tangguh, aman, nyaman, dan berkelanjutan — menjadi merek otomotif paling tepercaya bagi keluarga dan bisnis di Indonesia.
+          </p>
+        </div>
+
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-soft border border-black/5 flex items-center justify-center text-ink">
+            <i data-lucide="target" class="w-5 h-5 stroke-[1.5]"></i>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">MISI KAMI</p>
+          <h3 class="text-xl font-semibold text-ink">Inovasi, Kualitas & Kepuasan Pelanggan.</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
+            <li>• Menghadirkan lini kendaraan berkualitas tinggi (SUV, MPV, Hybrid, hingga Niaga) yang sesuai dengan kondisi jalan Indonesia.</li>
+            <li>• Memberikan layanan terpadu 3S (Sales, Service, Spare Parts) yang cepat, transparan, dan berstandar resmi Mitsubishi Motors.</li>
+            <li>• Mendampingi setiap pelanggan di Pekanbaru & Riau dengan konsultasi personal, jujur, dan responsif.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Layanan Umum Dealer Resmi 3S + Visual Showroom/Client + Komitmen -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 space-y-8 scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden bg-soft border border-black/5">
+              <img src="assets/client-kami/client-1.jpeg" alt="Layanan Serah Terima Mitsubishi Pekanbaru" class="w-full h-auto block" />
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">LAYANAN RESMI 3S & KONSULTASI</p>
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink mt-1">Solusi Lengkap Kepemilikan Mitsubishi.</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+              <div class="bento-soft rounded-2xl p-4 space-y-1">
+                <h4 class="text-sm font-semibold text-ink">Sales (Penjualan Unit)</h4>
+                <p class="text-muted leading-relaxed">Pembelian tunai, kredit bunga ringan/0%, pengadaan fleet perusahaan, tukar tambah (trade-in), dan layanan test drive.</p>
+              </div>
+              <div class="bento-soft rounded-2xl p-4 space-y-1">
+                <h4 class="text-sm font-semibold text-ink">Service (Bengkel Resmi)</h4>
+                <p class="text-muted leading-relaxed">Perawatan berkala, klaim garansi resmi, booking servis, serta penanganan oleh teknisi bersertifikat Mitsubishi.</p>
+              </div>
+              <div class="bento-soft rounded-2xl p-4 space-y-1">
+                <h4 class="text-sm font-semibold text-ink">Spare Parts (Suku Cadang Asli)</h4>
+                <p class="text-muted leading-relaxed">Jaminan ketersediaan suku cadang asli Mitsubishi Motors dan aksesoris resmi untuk menjaga performa kendaraan.</p>
+              </div>
+              <div class="bento-soft rounded-2xl p-4 space-y-1">
+                <h4 class="text-sm font-semibold text-ink">Personal Assistance</h4>
+                <p class="text-muted leading-relaxed">Konsultasi langsung bersama Habib Mustofa, A.Md. dengan prinsip <strong>Simple, Responsive, Personal & Transparent</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Lokasi Cabang Riau Pekanbaru & Google Maps -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">LOKASI DEALER RESMI</p>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">PT. Dipo International Pahala Otomotif — Pekanbaru</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Jl. Jend. Sudirman No. 230, Simpang Tiga, Kec. Bukit Raya, Kota Pekanbaru, Riau 28282
+            </p>
+            <div class="bento-soft rounded-2xl p-4 space-y-2 text-xs">
+              <p class="flex justify-between"><span class="text-muted">Jam Operasional</span><strong class="text-ink">Senin – Minggu · 08.30 – 17.00</strong></p>
+              <p class="flex justify-between"><span class="text-muted">Sales Consultant</span><strong class="text-ink">Habib Mustofa, A.Md.</strong></p>
+              <p class="flex justify-between"><span class="text-muted">WhatsApp</span><a href="https://wa.me/6281267217898" class="font-semibold text-ink hover:underline">0812-6721-7898</a></p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <a href="https://www.google.com/maps/search/?api=1&query=PT+Dipo+Internasional+Pahala+Otomotif+Jl+Jend+Sudirman+No+230+Pekanbaru" target="_blank"
+                 class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium px-5 py-3 rounded-full">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span>Buka di Google Maps</span>
+              </a>
+              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20berkunjung%20ke%20showroom%20Dipo%20Sudirman%20Pekanbaru" target="_blank"
+                 class="inline-flex items-center justify-center gap-2 bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">
+                <span>Buat Janji Kunjungan</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl overflow-hidden border border-black/10 bg-soft h-[300px] sm:h-[360px]">
+              <iframe
+                title="Lokasi Mitsubishi Dipo Sudirman Pekanbaru"
+                src="https://maps.google.com/maps?q=PT%20Dipo%20Internasional%20Pahala%20Otomotif%20Jl.%20Jend.%20Sudirman%20No.230%20Pekanbaru&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 7: CLIENT KAMI (URUTAN: 1. VIDEO -> 2. FOTO DOKUMENTASI -> 3. POSTER) ==================== -->
+    <section id="page-client-kami" data-page="client-kami" class="page-view space-y-12 sm:space-y-16">
+      <div class="scroll-blur">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">CLIENT KAMI</p>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Kepercayaan Pelanggan Mitsubishi Riau.</h2>
+        <p class="text-[13px] sm:text-sm text-muted mt-1.5">Dokumentasi video, momen serah terima unit bersama pelanggan, serta informasi poster penawaran resmi bersama Habib Mustofa, A.Md.</p>
+      </div>
+
+      <!-- 1. VIDEO CLIENT (Judul -> Deskripsi -> Video) -->
+      <div class="space-y-5">
+        <div class="max-w-2xl scroll-blur">
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">01 / VIDEO</p>
+          <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Video Unit & Serah Terima</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Cuplikan video unit terbaru, review singkat, dan momen persiapan penyerahan kendaraan Mitsubishi di Pekanbaru.</p>
+        </div>
+        <div id="client-video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+      </div>
+
+      <!-- 2. FOTO DOKUMENTASI CLIENT (Judul -> Deskripsi -> Foto Dokumentasi Full Ratio Anti-Glitch) -->
+      <div class="space-y-5 pt-4 border-t border-black/5">
+        <div class="max-w-2xl scroll-blur">
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">02 / FOTO DOKUMENTASI</p>
+          <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Dokumentasi Serah Terima Bersama Client</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Momen kebersamaan dan serah terima unit kepada pelanggan setia Mitsubishi Motors Pekanbaru & Riau (tampil penuh tanpa terpotong).</p>
+        </div>
+        <div id="client-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start"></div>
+      </div>
+
+      <!-- 3. POSTER PROMO (Judul -> Deskripsi -> Poster Full Ratio) -->
+      <div class="space-y-5 pt-4 border-t border-black/5">
+        <div class="max-w-2xl scroll-blur">
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">03 / POSTER</p>
+          <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Poster Informasi & Promo Dealer</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Kumpulan poster promo resmi dan informasi penawaran spesial PT. Dipo International Pahala Otomotif Pekanbaru.</p>
+        </div>
+        <div id="client-poster-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: 07 — KONTAK (KARTU NAMA SCAN DI ATAS + VIDEO SECTION DARI GALERI) ==================== -->
+    <section id="page-kontak" data-page="kontak" class="page-view space-y-8 sm:space-y-10">
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-10 scroll-blur">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <!-- Left: Gambar Kartu Nama Dulu -> Baru Tulisan Info Kontak -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">07 — KONTAK</p>
+              <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Start your Mitsubishi journey.</h2>
+              <p class="text-[13px] sm:text-sm text-muted mt-2">Ada pertanyaan mengenai kendaraan, promo, kredit, atau test drive? Hubungi kami.</p>
+            </div>
+
+            <!-- Scanned & Rotated Business Card (Image FIRST) -->
+            <div onclick="openLightbox('assets/kartu-nama-habib.jpg')" class="bento-soft rounded-2xl p-2.5 cursor-pointer group">
+              <img src="assets/kartu-nama-habib.jpg" alt="Kartu Nama Habib Mustofa AMd" class="w-full h-auto rounded-xl block shadow-sm group-hover:scale-[1.01] transition-transform" />
+            </div>
+
+            <!-- Text Info BELOW Image -->
+            <div class="bento-soft rounded-2xl p-4 sm:p-5 space-y-3 text-xs">
+              <div>
+                <p class="text-base font-semibold text-ink">HABIB MUSTOFA, A.Md.</p>
+                <p class="text-muted">Sales Consultant Mitsubishi</p>
+                <p class="text-muted">PT. Dipo International Pahala Otomotif · Jl. Jend. Sudirman No. 230, Pekanbaru</p>
+              </div>
+              <div class="pt-3 border-t border-black/5 space-y-2">
+                <p class="flex justify-between gap-2"><span class="text-muted">WhatsApp</span><a href="https://wa.me/6281267217898" class="font-semibold text-ink hover:underline">0812-6721-7898</a></p>
+                <p class="flex justify-between gap-2"><span class="text-muted">Kontak Alternatif</span><a href="https://wa.me/6282391539066" class="font-semibold text-ink hover:underline">0823-9153-9066</a></p>
+                <p class="flex justify-between gap-2"><span class="text-muted">Email</span><a href="mailto:habibmitsubishipekanbaru.com@gmail.com" class="font-semibold text-ink hover:underline truncate">habibmitsubishipekanbaru.com@gmail.com</a></p>
+                <p class="flex justify-between gap-2"><span class="text-muted">Website</span><span class="font-semibold text-ink">www.HabibMitsubishiRiau.com</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Send a Message Form -->
+          <form onsubmit="submitContact(event)" class="lg:col-span-7 bento-soft rounded-2xl p-4 sm:p-6 space-y-4 self-start">
+            <p class="text-xs uppercase tracking-wider font-semibold text-ink">SEND A MESSAGE</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Nama Lengkap</label><input id="ct-nama" type="text" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Nomor WhatsApp</label><input id="ct-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1.5">Mobil yang Diminati</label>
+              <select id="ct-mobil" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"><option>Destinator</option><option>Pajero Sport</option><option>Xforce</option><option>Xpander Cross</option><option>Xpander</option><option>Belum menentukan</option></select>
+            </div>
+            <div><label class="block text-xs font-medium text-ink mb-1.5">Pesan</label><textarea id="ct-pesan" rows="4" required placeholder="Tulis pertanyaan Anda mengenai harga, promo, kredit, atau test drive..." class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"></textarea></div>
+            <button type="submit" class="w-full bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium py-3.5 rounded-full">KIRIM VIA WHATSAPP</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 sm:pb-12 border-t border-black/5 mt-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs text-muted">
+      <div class="md:col-span-5 space-y-2.5">
+        <div class="flex items-center gap-3">
+          <img src="assets/logo-mitsubishi.png" alt="Mitsubishi Motors" class="h-10 w-auto object-contain" />
+          <span class="text-sm font-bold text-ink tracking-wider">MITSUBISHI HABIB PEKANBARU</span>
+        </div>
+        <p class="font-medium text-ink">PT. Dipo International Pahala Otomotif</p>
+        <p>Your Mitsubishi Sales Consultant in Pekanbaru, Riau.</p>
+      </div>
+      <div class="md:col-span-3 space-y-2">
+        <p class="font-semibold text-ink uppercase tracking-wider text-[11px]">Navigation</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <a href="#beranda" class="hover:text-ink">Beranda</a>
+          <a href="#mobil" class="hover:text-ink">Mobil</a>
+          <a href="#simulasi-kredit" class="hover:text-ink">Simulasi Kredit</a>
+          <a href="#promo" class="hover:text-ink">Promo</a>
+          <a href="#test-drive" class="hover:text-ink">Test Drive</a>
+          <a href="#tentang-kami" class="hover:text-ink">Tentang Kami</a>
+          <a href="#client-kami" class="hover:text-ink">Client Kami</a>
+          <a href="#kontak" class="hover:text-ink">Kontak</a>
+        </div>
+      </div>
+      <div class="md:col-span-4 space-y-1.5">
+        <p class="font-semibold text-ink uppercase tracking-wider text-[11px]">Contact</p>
+        <p>0812-6721-7898</p>
+        <p>0823-9153-9066</p>
+        <p class="break-all">habibmitsubishipekanbaru.com@gmail.com</p>
+      </div>
+    </div>
+    <div class="mt-8 pt-6 border-t border-black/5 text-center text-[11px] text-muted">
+      © 2026 Habib Mitsubishi Pekanbaru. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP (White Circular Shape + Logo Only) -->
+  <a href="https://wa.me/6281267217898?text=Halo%20Habib%20Mitsubishi%20Pekanbaru,%20saya%20butuh%20bantuan%20informasi%20unit%20Mitsubishi" target="_blank"
+     aria-label="WhatsApp Habib Mitsubishi Pekanbaru"
+     title="WhatsApp Habib Mitsubishi (0812-6721-7898)"
+     class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-full bg-white hover:bg-zinc-50 border border-black/10 shadow-[0_8px_28px_rgba(0,0,0,0.12)] flex items-center justify-center transition-transform hover:scale-105">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-7 h-7 fill-[#25D366]">
+      <path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.293.6 4.53 1.738 6.504L3 29l6.68-1.752a12.94 12.94 0 0 0 6.324 1.656h.006C23.18 28.904 29 23.072 29 15.9 29 8.732 23.18 3 16.004 3zm7.588 18.297c-.32.9-1.86 1.72-2.58 1.828-.66.1-1.5.142-2.42-.152-.56-.178-1.28-.415-2.2-.812-3.87-1.67-6.39-5.57-6.584-5.828-.194-.258-1.57-2.09-1.57-3.988s.994-2.83 1.348-3.218c.354-.388.774-.484 1.032-.484.258 0 .516.002.742.014.238.012.558-.09.874.666.32.774 1.096 2.676 1.192 2.87.096.194.16.42.032.678-.128.258-.194.42-.388.646-.194.226-.408.504-.582.678-.194.194-.396.404-.17.792.226.388 1.004 1.656 2.156 2.684 1.48 1.32 2.728 1.73 3.116 1.924.388.194.614.162.84-.096.226-.258.968-1.13 1.226-1.518.258-.388.516-.322.87-.194.354.128 2.258 1.064 2.646 1.258.388.194.646.29.742.452.096.16.096.936-.224 1.836z"/>
+    </svg>
+  </a>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <img id="lightbox-img" src="" alt="Preview" class="max-h-[92vh] max-w-[94vw] rounded-2xl object-contain" />
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // ==================== MULTI-PAGE ROUTER ====================
+    const validPages = ['beranda', 'mobil', 'simulasi-kredit', 'promo', 'test-drive', 'tentang-kami', 'client-kami', 'kontak'];
+
+    function navigateTo(pageId) {
+      const target = validPages.includes(pageId) ? pageId : 'beranda';
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.toggle('active', sec.dataset.page === target));
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link.dataset.nav === target;
+        link.classList.toggle('text-ink', isActive);
+        link.classList.toggle('font-semibold', isActive);
+        if (link.closest('#mobile-menu')) link.classList.toggle('bg-soft', isActive);
+      });
+      document.querySelectorAll('video').forEach(v => v.pause());
+      if (target === 'promo') {
+        const promoVid = document.getElementById('promo-video-main');
+        if (promoVid) promoVid.play().catch(() => {});
+      }
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: document.body.classList.contains('no-animations') ? 'auto' : 'smooth' });
+      setTimeout(observeScrollBlur, 60);
+    }
+
+    function handleHashChange() {
+      navigateTo((window.location.hash || '#beranda').replace('#', ''));
+    }
+    window.addEventListener('hashchange', handleHashChange);
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // ==================== SCROLL BLUR + TOGGLE ====================
+    let blurObserver = null;
+    function observeScrollBlur() {
+      if (blurObserver) blurObserver.disconnect();
+      const activePage = document.querySelector('.page-view.active');
+      if (!activePage) return;
+      const items = activePage.querySelectorAll('.scroll-blur');
+      if (document.body.classList.contains('no-animations')) {
+        items.forEach(el => { el.classList.remove('is-blurred'); el.classList.add('is-visible'); });
+        return;
+      }
+      blurObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-blurred');
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+            entry.target.classList.add('is-blurred');
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+      items.forEach(el => blurObserver.observe(el));
+    }
+
+    function applyAnimationState(enabled) {
+      document.body.classList.toggle('no-animations', !enabled);
+      document.getElementById('anim-toggle-label').textContent = enabled ? 'Animasi: ON' : 'Animasi: OFF';
+      const icon = document.getElementById('anim-toggle-icon');
+      icon.classList.toggle('text-emerald-600', enabled);
+      icon.classList.toggle('text-muted', !enabled);
+      localStorage.setItem('mitsu_anim_enabled', enabled ? '1' : '0');
+      observeScrollBlur();
+    }
+    function toggleAnimations() { applyAnimationState(document.body.classList.contains('no-animations')); }
+
+    // ==================== HERO SLIDER ====================
+    let heroIdx = 0;
+    function updateHeroSlider() {
+      document.getElementById('hero-track').style.transform = `translateX(-${heroIdx * 100}%)`;
+      document.querySelectorAll('#hero-dots button').forEach((d, i) => {
+        d.className = i === heroIdx ? 'h-1.5 w-6 rounded-full bg-ink transition-all' : 'h-1.5 w-2 rounded-full bg-zinc-300 transition-all';
+      });
+    }
+    function moveHeroSlide(dir) { heroIdx = (heroIdx + dir + 4) % 4; updateHeroSlider(); }
+    function goToHeroSlide(i) { heroIdx = i; updateHeroSlider(); }
+    setInterval(() => {
+      if (!document.body.classList.contains('no-animations') && document.getElementById('page-beranda').classList.contains('active')) moveHeroSlide(1);
+    }, 5500);
+
+    // ==================== CLIENT KAMI (3 SEPARATE ORDERED SECTIONS: 1. VIDEO, 2. FOTO, 3. POSTER) ====================
+    const clientVideos = [1, 2, 3, 4, 5, 6].map(n => `assets/client-kami/client-vid-${n}.mp4`);
+    const clientPosters = [2, 5, 8].map(n => `assets/client-kami/client-${n}.jpeg`);
+    const clientPhotos = [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25].map(n => `assets/client-kami/client-${n}.jpeg`);
+
+    function togglePromoSound() {
+      const vid = document.getElementById('promo-video-main');
+      const iconWrap = document.getElementById('promo-sound-icon');
+      const label = document.getElementById('promo-sound-label');
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      if (vid.paused) vid.play().catch(() => {});
+      if (vid.muted) {
+        iconWrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+        label.textContent = 'Hidupkan Suara';
+      } else {
+        iconWrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+        label.textContent = 'Suara Aktif';
+      }
+    }
+
+    function renderClientSections() {
+      document.getElementById('client-video-grid').innerHTML = clientVideos.map(src => `
+        <div class="bento-card rounded-2xl p-2 overflow-hidden">
+          <video src="${src}" controls playsinline preload="metadata" class="w-full h-auto rounded-xl block bg-black"></video>
+        </div>
+      `).join('');
+
+      document.getElementById('client-photo-grid').innerHTML = clientPhotos.map(src => `
+        <div onclick="openLightbox('${src}')" class="bento-card rounded-2xl p-2 cursor-pointer overflow-hidden">
+          <img src="${src}" decoding="async" alt="Dokumentasi Client Mitsubishi" class="w-full h-auto rounded-xl block" />
+        </div>
+      `).join('');
+
+      document.getElementById('client-poster-grid').innerHTML = clientPosters.map(src => `
+        <div onclick="openLightbox('${src}')" class="bento-card rounded-2xl p-2.5 cursor-pointer overflow-hidden">
+          <img src="${src}" decoding="async" alt="Poster Promo Mitsubishi" class="w-full h-auto rounded-xl block" />
+        </div>
+      `).join('');
+    }
+
+    // ==================== SIMULASI KREDIT LENGKAP (100% 3 PDFs) ====================
+    function renderPdfTab(key) {
+      const data = PDF_KREDIT_DATA[key];
+      document.querySelectorAll('.ptab').forEach(btn => {
+        const active = btn.id === `ptab-${key}`;
+        btn.className = active
+          ? 'ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-[#111111] text-white'
+          : 'ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink';
+      });
+
+      const container = document.getElementById('pdf-kredit-container');
+      container.innerHTML = `
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/5">
+            <div>
+              <h3 class="text-lg sm:text-2xl font-semibold text-ink">${data.title}</h3>
+              <p class="text-xs text-muted mt-0.5">${data.subtitle}</p>
+            </div>
+            <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20konsultasi%20${encodeURIComponent(data.title)}" target="_blank"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-5 py-2.5 rounded-full shrink-0">
+              <span>Ajukan Kredit Ini</span>
+            </a>
+          </div>
+
+          ${data.groups.map(g => `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold bg-soft border border-black/5 text-ink px-3 py-1.5 rounded-full">${g.badge}</span>
+                <span class="sm:hidden text-[10px] text-muted">← Geser tabel →</span>
+              </div>
+              <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-black/10 text-[10px] sm:text-[11px] uppercase tracking-wider text-muted">
+                      ${g.cols.map((c, idx) => `<th class="py-2.5 px-3 font-semibold whitespace-nowrap ${idx >= 3 ? 'text-right' : ''}">${c}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-black/5">
+                    ${g.rows.map(r => `
+                      <tr class="hover:bg-soft/80">
+                        ${r.map((cell, idx) => `<td class="py-2.5 px-3 whitespace-nowrap tabular-nums ${idx === 0 ? 'font-medium text-ink' : idx >= 3 ? 'text-right font-semibold text-ink' : 'text-muted'}">${idx >= 1 && idx !== 2 ? 'Rp ' + cell : cell}</td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="pt-4 border-t border-black/5 space-y-1 text-[11px] text-muted">
+            <p class="font-semibold text-ink">Keterangan:</p>
+            ${data.notes.map(n => `<p>${n}</p>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== LIGHTBOX & FORMS ====================
+    function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.remove('hidden'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+    function submitTestDrive(e) {
+      e.preventDefault();
+      const text = `Halo Pak Habib Mustofa, saya ingin Book Test Drive:%0A• Nama: ${encodeURIComponent(document.getElementById('td-nama').value)}%0A• No WA: ${encodeURIComponent(document.getElementById('td-wa').value)}%0A• Kendaraan: ${encodeURIComponent(document.getElementById('td-mobil').value)}%0A• Tanggal: ${encodeURIComponent(document.getElementById('td-tgl').value)}%0A• Pesan: ${encodeURIComponent(document.getElementById('td-pesan').value || '-')}`;
+      window.open(`https://wa.me/6281267217898?text=${text}`, '_blank');
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const text = `Halo Pak Habib Mustofa, pesan dari Website:%0A• Nama: ${encodeURIComponent(document.getElementById('ct-nama').value)}%0A• No WA: ${encodeURIComponent(document.getElementById('ct-wa').value)}%0A• Mobil Diminati: ${encodeURIComponent(document.getElementById('ct-mobil').value)}%0A• Pesan: ${encodeURIComponent(document.getElementById('ct-pesan').value)}`;
+      window.open(`https://wa.me/6281267217898?text=${text}`, '_blank');
+    }
+
+    // ==================== OPENING GSAP WORD-LOADER ====================
+    function runOpeningLoader() {
+      const loader = document.getElementById('opening-loader');
+      const mainEl = document.querySelector('main');
+      const headerEl = document.querySelector('header');
+      const wordEl = document.getElementById('loader-word');
+      const logoEl = document.getElementById('loader-logo');
+
+      if (!loader || typeof gsap === 'undefined' || document.body.classList.contains('no-animations')) {
+        if (loader) loader.remove();
+        return;
+      }
+
+      // Build character spans for "MITSUBISHI MOTORS" (matching WordLoader component)
+      const phrase = 'MITSUBISHI MOTORS';
+      wordEl.innerHTML = phrase.split('').map(ch =>
+        ch === ' '
+          ? '<span class="loader-char inline-block w-2.5 sm:w-3.5">&nbsp;</span>'
+          : `<span class="loader-char inline-block opacity-0">${ch}</span>`
+      ).join('');
+
+      document.body.style.overflow = 'hidden';
+      gsap.set([mainEl, headerEl], { filter: 'blur(12px)', opacity: 0.4 });
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          loader.remove();
+          document.body.style.overflow = '';
+          gsap.set([mainEl, headerEl], { clearProps: 'filter,opacity' });
+        }
+      });
+
+      // 1. Logo blur-in -> hold -> blur-out
+      tl.fromTo(logoEl,
+        { opacity: 0, y: 12, filter: 'blur(10px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power2.out' }
+      )
+      .to(logoEl,
+        { opacity: 0, y: -8, filter: 'blur(10px)', duration: 0.45, ease: 'power2.in' },
+        '+=0.45'
+      )
+      // 2. "MITSUBISHI MOTORS" char-by-char WordLoader blur-in -> hold -> blur-out
+      .fromTo('.loader-char',
+        { opacity: 0, y: 10, filter: 'blur(6px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, stagger: 0.04, ease: 'power2.out' },
+        '-=0.1'
+      )
+      .to('.loader-char',
+        { opacity: 0, y: -5, filter: 'blur(6px)', duration: 0.35, stagger: 0.03, ease: 'power2.in' },
+        '+=0.45'
+      )
+      // 3. Smooth blur transition into Beranda
+      .to(loader, { opacity: 0, filter: 'blur(12px)', duration: 0.65, ease: 'power2.inOut' }, '-=0.15')
+      .to([mainEl, headerEl], { filter: 'blur(0px)', opacity: 1, duration: 0.7, ease: 'power2.out' }, '<');
+    }
+
+    // Init
+    renderClientSections();
+    renderPdfTab('xforce');
+    applyAnimationState(localStorage.getItem('mitsu_anim_enabled') !== '0');
+    handleHashChange();
+    runOpeningLoader();
+  </script>
+</body>
+</html>
