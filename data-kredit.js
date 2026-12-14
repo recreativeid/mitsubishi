@@ -99,13 +99,15 @@ const PDF_KREDIT_DATA = {
         ]
       },
       {
-        badge: 'NEW PAJERO SPORT · DP 65% - ADDM',
+        badge: 'NEW PAJERO SPORT · DP 65% - ADDM (TANPA DAKAR ULTIMATE 4x2)',
         cols: ['Tipe Kendaraan', 'OTR', 'Tenor', 'Angsuran / Bln', 'TDP'],
         rows: [
+          ['Pajero Sport Ultimate 4x4 Head Unit 12" (NEW MY 26)', '807.000.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
+          ['Pajero Sport Ultimate 4x4 Head Unit 8" (NEW MY 26)', '802.000.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
+          ['Pajero Sport Dakar 4x2 Head Unit 12" (NEW MY 26)', '707.500.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
+          ['Pajero Sport Dakar 4x2 Head Unit 8" (NEW MY 26)', '702.500.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '11 Bln', '23.684.000', '562.640.000'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '23 Bln', '12.609.000', '552.895.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '11 Bln', '21.788.000', '518.932.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '23 Bln', '11.600.000', '510.074.000'],
           ['Pajero Sport Dakar 4x2 AT', '700.000.000', '11 Bln', '29.167.000', '381.697.000'],
           ['Pajero Sport Dakar 4x2 AT', '700.000.000', '23 Bln', '8.824.000', '502.684.000'],
           ['Pajero Sport GLX 4x4 MT', '650.000.000', '11 Bln', '18.959.000', '451.889.000'],
@@ -195,19 +197,18 @@ const PDF_KREDIT_DATA = {
         ]
       },
       {
-        badge: 'NEW PAJERO SPORT · PAKET BUNGA RINGAN (TENOR 11–59 BLN)',
+        badge: 'NEW PAJERO SPORT & MY 26 · PAKET BUNGA RINGAN (TENOR 11–59 BLN)',
         cols: ['Tipe Kendaraan', 'OTR', 'Tenor', 'Angsuran / Bln', 'TDP'],
         rows: [
+          ['Pajero Sport Ultimate 4x4 Head Unit 12" (NEW MY 26)', '807.000.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
+          ['Pajero Sport Ultimate 4x4 Head Unit 8" (NEW MY 26)', '802.000.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
+          ['Pajero Sport Dakar 4x2 Head Unit 12" (NEW MY 26)', '707.500.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
+          ['Pajero Sport Dakar 4x2 Head Unit 8" (NEW MY 26)', '702.500.000', 'Baru Rilis', 'Hubungi Habib', 'Hubungi Habib'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '11 Bln', '55.903.000', '230.759.000'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '23 Bln', '29.332.000', '204.218.000'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '35 Bln', '20.515.000', '195.431.000'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '47 Bln', '16.264.000', '191.210.000'],
           ['Pajero Sport Dakar Ultimate 4x4 AT', '812.000.000', '59 Bln', '14.073.000', '189.049.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '11 Bln', '51.428.000', '213.722.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '23 Bln', '26.984.000', '189.308.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '35 Bln', '18.874.000', '181.228.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '47 Bln', '14.963.000', '177.347.000'],
-          ['Pajero Sport Dakar Ultimate 4x2 AT', '747.000.000', '59 Bln', '12.947.000', '175.361.000'],
           ['Pajero Sport Dakar 4x2 AT', '700.000.000', '11 Bln', '48.262.000', '192.092.000'],
           ['Pajero Sport Dakar 4x2 AT', '700.000.000', '23 Bln', '25.153.000', '169.013.000'],
           ['Pajero Sport Dakar 4x2 AT', '700.000.000', '35 Bln', '17.479.000', '161.369.000'],
@@ -274,6 +275,113 @@ const PDF_KREDIT_DATA = {
           ['New Xpander GLS 4x2 MT', '327.000.000', '35 Bln', '7.711.000', '100.580.000'],
           ['New Xpander GLS 4x2 MT', '327.000.000', '47 Bln', '6.264.000', '99.162.000'],
           ['New Xpander GLS 4x2 MT', '327.000.000', '59 Bln', '5.464.000', '98.392.000']
+        ]
+      }
+    ]
+  },
+
+  niaga: {
+    title: 'Paket Kredit Niaga: Canter FE 75 SHDX & L300 Euro 4',
+    subtitle: 'Kendaraan Niaga Tangguh Mitsubishi Fuso & Pickup L300 Euro 4 Pekanbaru',
+    notes: [
+      '1. Canter FE 75 SHDX: DP mulai Rp 43.000.000 dengan angsuran Rp 13.333.000 x 60 bulan.',
+      '2. L300 Euro 4 (L300 FD): Harga OTR Rp 315.600.000 (tersedia juga promo DP ringan mulai 10 jutaan).',
+      '3. Simulasi dan promo dapat berubah sewaktu-waktu sesuai ketentuan leasing. Hubungi Habib 0812-6721-7898.'
+    ],
+    groups: [
+      {
+        badge: 'CANTER FE 75 SHDX · PAKET DP RINGAN',
+        cols: ['Tipe Kendaraan', 'Program', 'Tenor', 'DP', 'Angsuran / Bln'],
+        rows: [
+          ['Canter FE 75 SHDX', 'Paket Kredit Niaga', '60 Bln', '43.000.000', '13.333.000']
+        ]
+      },
+      {
+        badge: 'L300 EURO 4 (L300 FD & L300 CC) · OTR Rp 315.600.000 (PROMO DP MULAI 10 JUTAAN)',
+        cols: ['Tipe Kendaraan', 'OTR', 'Tenor', 'TDP', 'Angsuran / Bln'],
+        rows: [
+          ['L300 FD (Euro 4)', '315.600.000', '36 Bln', '99.376.000', '8.914.000'],
+          ['L300 FD (Euro 4)', '315.600.000', '48 Bln', '99.376.000', '7.289.000'],
+          ['L300 FD (Euro 4)', '315.600.000', '60 Bln', '99.376.000', '6.319.000'],
+          ['L300 FD (Euro 4) — Paket 2', '315.600.000', '60 Bln', '98.840.000', '6.204.000'],
+          ['L300 CC (Cab Chassis)', 'Hubungi Sales', 'Fleksibel', 'DP 10 Jutaan', 'Hubungi Habib']
+        ]
+      }
+    ]
+  },
+
+  triton: {
+    title: 'Paket Kredit All New Triton 2026 (Tanpa AY 2025)',
+    subtitle: 'Tersedia Skema ADDB (Tenor 12–84 Bln) & Skema TDP Ringan (Tenor 12–60 Bln)',
+    notes: [
+      '1. Varian All New Triton tersedia: SC GLX 4x2, SC HDX 4x4, DC HDX 4x4, DC GLS 4x4, DC Exceed 4x4, dan DC Ultimate 4x4.',
+      '2. Unit DC HDX 4x4 AY 2025 sudah habis sehingga tidak dicantumkan dalam daftar.',
+      '3. Simulasi dapat berubah sewaktu-waktu sesuai ketentuan leasing. Hubungi Habib Mustofa 0812-6721-7898.'
+    ],
+    groups: [
+      {
+        badge: 'ALL NEW TRITON 2026 · SKEMA ADDB (TENOR 12–84 BULAN)',
+        cols: ['Tipe Kendaraan', 'OTR', 'Tenor', 'Bayar I', 'Angsuran / Bln'],
+        rows: [
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '12 Bln', '133.400.000', '46.933.000'],
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '24 Bln', '133.400.000', '25.083.000'],
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '36 Bln', '133.400.000', '17.760.000'],
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '48 Bln', '133.400.000', '14.948.000'],
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '60 Bln', '133.400.000', '13.367.000'],
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '72 Bln', '133.400.000', '12.596.000'],
+          ['All New Triton DC Ultimate (4x4) A/T 2026', '646.500.000', '84 Bln', '133.400.000', '11.569.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '12 Bln', '127.900.000', '44.937.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '24 Bln', '127.900.000', '24.016.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '36 Bln', '127.900.000', '17.005.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '48 Bln', '127.900.000', '14.314.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '60 Bln', '127.900.000', '12.800.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '72 Bln', '127.900.000', '12.063.000'],
+          ['All New Triton DC Exceed (4x4) M/T 2026', '619.000.000', '84 Bln', '127.900.000', '11.078.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '12 Bln', '114.700.000', '40.148.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '24 Bln', '114.700.000', '21.458.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '36 Bln', '114.700.000', '15.194.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '48 Bln', '114.700.000', '12.807.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '60 Bln', '114.700.000', '11.473.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '72 Bln', '114.700.000', '10.835.000'],
+          ['All New Triton DC GLS (4x4) M/T 2026', '553.000.000', '84 Bln', '114.700.000', '9.955.000'],
+          ['All New Triton DC HDX (4x4) M/T 2026', '540.000.000', '12 Bln', '112.100.000', '39.205.000'],
+          ['All New Triton DC HDX (4x4) M/T 2026', '540.000.000', '24 Bln', '112.100.000', '20.954.000'],
+          ['All New Triton DC HDX (4x4) M/T 2026', '540.000.000', '36 Bln', '112.100.000', '14.838.000'],
+          ['All New Triton DC HDX (4x4) M/T 2026', '540.000.000', '48 Bln', '112.100.000', '12.506.000'],
+          ['All New Triton DC HDX (4x4) M/T 2026', '540.000.000', '60 Bln', '112.100.000', '11.195.000'],
+          ['All New Triton DC HDX (4x4) M/T 2026', '540.000.000', '72 Bln', '112.100.000', '10.571.000']
+        ]
+      },
+      {
+        badge: 'NEW TRITON · SKEMA TDP & ANGSURAN (TENOR 12–60 BULAN)',
+        cols: ['Tipe Kendaraan', 'OTR', 'Tenor', 'TDP', 'Angsuran / Bln'],
+        rows: [
+          ['New Triton Ultimate 4x4 AT', '646.500.000', '12 Bln', '162.630.000', '46.745.000'],
+          ['New Triton Ultimate 4x4 AT', '646.500.000', '24 Bln', '162.630.000', '25.763.000'],
+          ['New Triton Ultimate 4x4 AT', '646.500.000', '36 Bln', '162.630.000', '18.949.000'],
+          ['New Triton Ultimate 4x4 AT', '646.500.000', '48 Bln', '162.630.000', '15.664.000'],
+          ['New Triton Ultimate 4x4 AT', '646.500.000', '60 Bln', '194.950.000', '13.007.000'],
+          ['New Triton DC Exceed 4x4 AT', '619.000.000', '12 Bln', '155.750.000', '44.774.000'],
+          ['New Triton DC Exceed 4x4 AT', '619.000.000', '24 Bln', '155.750.000', '24.677.000'],
+          ['New Triton DC Exceed 4x4 AT', '619.000.000', '36 Bln', '155.750.000', '18.149.000'],
+          ['New Triton DC Exceed 4x4 AT', '619.000.000', '48 Bln', '155.750.000', '15.003.000'],
+          ['New Triton DC Exceed 4x4 AT', '619.000.000', '60 Bln', '186.700.000', '12.460.000'],
+          ['New Triton DC GLS 4x4 MT', '553.000.000', '12 Bln', '139.250.000', '40.044.000'],
+          ['New Triton DC GLS 4x4 MT', '553.000.000', '24 Bln', '139.250.000', '22.070.000'],
+          ['New Triton DC GLS 4x4 MT', '553.000.000', '36 Bln', '139.250.000', '16.232.000'],
+          ['New Triton DC GLS 4x4 MT', '553.000.000', '48 Bln', '139.250.000', '13.418.000'],
+          ['New Triton DC GLS 4x4 MT', '553.000.000', '60 Bln', '166.900.000', '11.145.000'],
+          ['New Triton DC HDX 4x4', '540.000.000', '12 Bln', '136.000.000', '39.112.000'],
+          ['New Triton DC HDX 4x4', '540.000.000', '24 Bln', '136.000.000', '21.556.000'],
+          ['New Triton DC HDX 4x4', '540.000.000', '36 Bln', '136.000.000', '15.854.000'],
+          ['New Triton DC HDX 4x4', '540.000.000', '48 Bln', '136.000.000', '13.105.000'],
+          ['New Triton DC HDX 4x4', '540.000.000', '60 Bln', '163.000.000', '10.886.000'],
+          ['New Triton SC HDX 4x4', '504.800.000', '12 Bln', '127.200.000', '35.867.000'],
+          ['New Triton SC HDX 4x4', '504.800.000', '24 Bln', '127.200.000', '19.770.000'],
+          ['New Triton SC HDX 4x4', '504.800.000', '36 Bln', '127.200.000', '14.543.000'],
+          ['New Triton SC HDX 4x4', '504.800.000', '48 Bln', '127.200.000', '12.023.000'],
+          ['New Triton SC HDX 4x4', '504.800.000', '60 Bln', '152.440.000', '9.978.000'],
+          ['New Triton SC GLX 4x2', 'Hubungi Sales', 'Fleksibel', 'Hubungi Habib', 'Hubungi Habib']
         ]
       }
     ]

@@ -14,6 +14,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="data-kredit.js"></script>
+  <script src="data-mobil.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -69,18 +70,17 @@
       transform: translateY(0) scale(1);
     }
 
-    body.no-animations *,
-    body.no-animations *::before,
-    body.no-animations *::after {
+    body.no-animations .scroll-blur,
+    body.no-animations .scroll-blur * {
       animation: none !important;
       transition: none !important;
       filter: none !important;
       transform: none !important;
+      opacity: 1 !important;
     }
-    body.no-animations .scroll-blur { opacity: 1 !important; }
 
     .glass-header {
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(20px) saturate(160%) !important;
       -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.75);
@@ -114,19 +114,19 @@
       <!-- Desktop Menu (8 Dedicated Pages — Galeri dipindah ke Mobil & Kontak, ditambah Simulasi Kredit) -->
       <nav class="hidden xl:flex items-center gap-5 text-[13px] font-medium text-muted">
         <a href="#beranda" data-nav="beranda" class="nav-link hover:text-ink transition-colors">Beranda</a>
-        <a href="#mobil" data-nav="mobil" class="nav-link hover:text-ink transition-colors">Mobil</a>
+        <a href="#mobil" data-nav="mobil" onclick="resetMobilFilters()" class="nav-link hover:text-ink transition-colors">Mobil</a>
         <a href="#simulasi-kredit" data-nav="simulasi-kredit" class="nav-link hover:text-ink transition-colors">Simulasi Kredit</a>
         <a href="#promo" data-nav="promo" class="nav-link hover:text-ink transition-colors">Promo</a>
         <a href="#test-drive" data-nav="test-drive" class="nav-link hover:text-ink transition-colors">Test Drive</a>
         <a href="#tentang-kami" data-nav="tentang-kami" class="nav-link hover:text-ink transition-colors">Tentang Kami</a>
-        <a href="#client-kami" data-nav="client-kami" class="nav-link hover:text-ink transition-colors">Client Kami</a>
+        <a href="#serah-terima" data-nav="client-kami" class="nav-link hover:text-ink transition-colors">Serah Terima</a>
         <a href="#kontak" data-nav="kontak" class="nav-link hover:text-ink transition-colors">Kontak</a>
       </nav>
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="anim-toggle-btn" onclick="toggleAnimations()" title="Aktifkan / Nonaktifkan Animasi Scroll Blur"
-                class="inline-flex items-center gap-1.5 bg-white hover:bg-soft border border-black/10 text-ink text-[11px] font-medium px-2.5 sm:px-3 py-2 rounded-full transition-colors">
+                class="inline-flex items-center gap-1.5 bg-[#F3F4F6] hover:bg-zinc-200 border border-black/10 text-[#111827] text-[11px] font-medium px-2.5 sm:px-3 py-2 rounded-full transition-colors">
           <i id="anim-toggle-icon" data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
           <span id="anim-toggle-label" class="hidden sm:inline">Animasi: ON</span>
         </button>
@@ -137,21 +137,21 @@
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[1.75]"></i>
         </a>
 
-        <button id="mobile-menu-btn" class="xl:hidden w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-ink" aria-label="Buka Menu">
+        <button id="mobile-menu-btn" class="xl:hidden w-10 h-10 rounded-full bg-[#F3F4F6] border border-black/10 flex items-center justify-center text-[#111827]" aria-label="Buka Menu">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer (Thumb-Friendly) -->
-    <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-black/5 px-4 py-4 space-y-1.5 text-sm font-medium text-muted shadow-lg">
+    <div id="mobile-menu" class="hidden xl:hidden bg-white/98 backdrop-blur-xl border-b border-black/10 px-4 py-4 space-y-1.5 text-sm font-medium text-muted shadow-2xl">
       <a href="#beranda" data-nav="beranda" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Beranda</a>
-      <a href="#mobil" data-nav="mobil" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Mobil</a>
+      <a href="#mobil" data-nav="mobil" onclick="resetMobilFilters()" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Mobil</a>
       <a href="#simulasi-kredit" data-nav="simulasi-kredit" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Simulasi Kredit (PDF)</a>
       <a href="#promo" data-nav="promo" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Promo</a>
       <a href="#test-drive" data-nav="test-drive" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Test Drive</a>
       <a href="#tentang-kami" data-nav="tentang-kami" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Tentang Kami</a>
-      <a href="#client-kami" data-nav="client-kami" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Client Kami</a>
+      <a href="#serah-terima" data-nav="client-kami" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Serah Terima Unit</a>
       <a href="#kontak" data-nav="kontak" class="nav-link block px-3 py-2.5 rounded-xl hover:bg-soft hover:text-ink">Kontak</a>
       <div class="pt-2">
         <a href="https://wa.me/6281267217898" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-[#111111] text-white text-xs font-medium py-3 rounded-full">
@@ -185,7 +185,7 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-              <a href="#mobil" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium px-6 py-3.5 rounded-full transition-colors">
+              <a href="#mobil" onclick="resetMobilFilters()" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium px-6 py-3.5 rounded-full transition-colors">
                 <span>LIHAT MOBIL</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
@@ -201,41 +201,41 @@
             </p>
           </div>
 
-          <!-- Hero Studio Slideshow Banner -->
+          <!-- Hero Studio Slideshow Banner (Caption cleanly BELOW image — never overlaps car!) -->
           <div class="lg:col-span-6 space-y-2.5">
-            <div id="hero-slider" class="relative rounded-2xl overflow-hidden bg-[#F3F4F6] border border-black/5 aspect-[16/10]">
-              <div id="hero-track" class="flex w-full h-full transition-transform duration-500 ease-out">
-                <div class="w-full h-full shrink-0 relative">
-                  <img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
-                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW XFORCE</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Infinite Xcitement · Mulai Rp390 Juta</p></div>
-                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+            <div id="hero-slider" class="relative rounded-2xl overflow-hidden bg-[#23252B] border border-white/10">
+              <div id="hero-track" class="flex w-full transition-transform duration-500 ease-out">
+                <div class="w-full shrink-0 flex flex-col">
+                  <div class="aspect-[16/10] w-full overflow-hidden"><img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" /></div>
+                  <div class="bg-[#23252B] px-4 py-3 flex items-center justify-between border-t border-white/10">
+                    <div><p class="text-[10px] uppercase tracking-wider text-muted font-semibold">NEW XFORCE</p><p class="text-xs font-semibold text-white">Infinite Xcitement · Mulai Rp390 Juta</p></div>
+                    <a href="#mobil" onclick="openMobilCategory('xforce')" class="text-xs font-semibold text-white hover:text-[#FF3B47] shrink-0">Detail →</a>
                   </div>
                 </div>
-                <div class="w-full h-full shrink-0 relative">
-                  <img src="assets/cars/destinator-studio.jpg" alt="New Destinator" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
-                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW DESTINATOR</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Premium Family SUV · Mulai Rp406 Jutaan</p></div>
-                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                <div class="w-full shrink-0 flex flex-col">
+                  <div class="aspect-[16/10] w-full overflow-hidden"><img src="assets/cars/destinator-studio.jpg" alt="New Destinator" class="w-full h-full object-cover" /></div>
+                  <div class="bg-[#23252B] px-4 py-3 flex items-center justify-between border-t border-white/10">
+                    <div><p class="text-[10px] uppercase tracking-wider text-muted font-semibold">NEW DESTINATOR</p><p class="text-xs font-semibold text-white">Premium Family SUV · Mulai Rp406 Jutaan</p></div>
+                    <a href="#mobil" onclick="openMobilCategory('destinator')" class="text-xs font-semibold text-white hover:text-[#FF3B47] shrink-0">Detail →</a>
                   </div>
                 </div>
-                <div class="w-full h-full shrink-0 relative">
-                  <img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
-                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW PAJERO SPORT</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Live the Adventure · Mulai Rp622 Jutaan</p></div>
-                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                <div class="w-full shrink-0 flex flex-col">
+                  <div class="aspect-[16/10] w-full overflow-hidden"><img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" /></div>
+                  <div class="bg-[#23252B] px-4 py-3 flex items-center justify-between border-t border-white/10">
+                    <div><p class="text-[10px] uppercase tracking-wider text-muted font-semibold">NEW PAJERO SPORT & MY 26</p><p class="text-xs font-semibold text-white">Live the Adventure · Mulai Rp622 Jutaan</p></div>
+                    <a href="#mobil" onclick="openMobilCategory('pajero')" class="text-xs font-semibold text-white hover:text-[#FF3B47] shrink-0">Detail →</a>
                   </div>
                 </div>
-                <div class="w-full h-full shrink-0 relative">
-                  <img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-white/92 backdrop-blur-md rounded-xl px-3.5 py-2 flex items-center justify-between border border-black/5">
-                    <div><p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-muted font-semibold">NEW XPANDER CROSS</p><p class="text-[11px] sm:text-xs font-semibold text-ink">Adventure Meets Comfort · Mulai Rp394 Jutaan</p></div>
-                    <a href="#mobil" class="text-[11px] font-semibold text-ink underline shrink-0">Detail →</a>
+                <div class="w-full shrink-0 flex flex-col">
+                  <div class="aspect-[16/10] w-full overflow-hidden"><img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" /></div>
+                  <div class="bg-[#23252B] px-4 py-3 flex items-center justify-between border-t border-white/10">
+                    <div><p class="text-[10px] uppercase tracking-wider text-muted font-semibold">NEW XPANDER CROSS</p><p class="text-xs font-semibold text-white">Adventure Meets Comfort · Mulai Rp394 Jutaan</p></div>
+                    <a href="#mobil" onclick="openMobilCategory('xpander-cross')" class="text-xs font-semibold text-white hover:text-[#FF3B47] shrink-0">Detail →</a>
                   </div>
                 </div>
               </div>
-              <button onclick="moveHeroSlide(-1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-ink flex items-center justify-center shadow-sm" aria-label="Slide Sebelumnya"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <button onclick="moveHeroSlide(1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-ink flex items-center justify-center shadow-sm" aria-label="Slide Berikutnya"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              <button onclick="moveHeroSlide(-1)" class="absolute left-2.5 top-[42%] -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#111827] flex items-center justify-center shadow-md" aria-label="Slide Sebelumnya"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button onclick="moveHeroSlide(1)" class="absolute right-2.5 top-[42%] -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#111827] flex items-center justify-center shadow-md" aria-label="Slide Berikutnya"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
             </div>
             <div class="flex items-center justify-between px-1">
               <div class="flex gap-1.5" id="hero-dots">
@@ -258,14 +258,14 @@
             <a href="#promo" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="percent" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Promo</span></a>
             <a href="#test-drive" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="gauge" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Test Drive</span></a>
             <a href="#tentang-kami" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="building-2" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink truncate">Tentang Kami</span></a>
-            <a href="#client-kami" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="users" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink truncate">Client Kami</span></a>
+            <a href="#serah-terima" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors"><i data-lucide="camera" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink truncate">Serah Terima</span></a>
             <a href="#kontak" class="bento-soft hover:bg-zinc-200/60 rounded-xl sm:rounded-2xl p-3 flex items-center gap-2 transition-colors col-span-2 sm:col-span-1"><i data-lucide="phone-call" class="w-4 h-4 text-ink shrink-0"></i><span class="text-xs font-semibold text-ink">Kontak</span></a>
           </div>
         </div>
       </div>
 
-      <!-- QUICK INFO -->
-      <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 scroll-blur">
+      <!-- QUICK INFO (White Selingan Accent Strip) -->
+      <div class="bento-card bento-white-accent rounded-2xl sm:rounded-3xl p-4 sm:p-8 scroll-blur">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 mb-5">
           <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">Mitsubishi Pekanbaru</p>
           <p class="text-sm font-medium text-ink">Pilihan kendaraan untuk setiap kebutuhan.</p>
@@ -291,27 +291,42 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
             <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/destinator-studio.jpg" alt="New Destinator" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Premium Family SUV</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW DESTINATOR</h3><p class="text-xs text-muted leading-relaxed mt-2">Kenyamanan luas, desain berkelas, dan karakter SUV untuk perjalanan keluarga yang lebih istimewa.</p></div>
-            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp406 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp406 Jutaan</p></div><a href="#mobil" onclick="openMobilCategory('destinator')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
           </div>
 
           <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
-            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Live the Adventure</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW PAJERO SPORT</h3><p class="text-xs text-muted leading-relaxed mt-2">SUV dengan karakter kuat, tampilan premium, dan kemampuan yang siap menemani perjalanan bisnis maupun petualangan.</p></div>
-            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp622 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Live the Adventure · Termasuk MY 26</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW PAJERO SPORT</h3><p class="text-xs text-muted leading-relaxed mt-2">SUV dengan karakter kuat, tampilan premium, kini hadir varian terbaru MY 26 Head Unit 8" & 12".</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp622 Jutaan</p></div><a href="#mobil" onclick="openMobilCategory('pajero')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
           </div>
 
           <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
             <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Infinite Xcitement</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW XFORCE</h3><p class="text-xs text-muted leading-relaxed mt-2">Compact SUV dengan desain futuristik, kabin modern, dan kenyamanan untuk mobilitas urban.</p></div>
-            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between gap-2"><div class="text-[11px] text-muted leading-snug"><p>Exceed <strong class="text-ink">Rp390 Juta</strong></p><p>Ultimate <strong class="text-ink">Rp402 Juta</strong> · HEV <strong class="text-ink">Rp447 Juta</strong></p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full shrink-0">LIHAT XFORCE</a></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between gap-2"><div class="text-[11px] text-muted leading-snug"><p>Exceed <strong class="text-ink">Rp390 Juta</strong></p><p>Ultimate <strong class="text-ink">Rp402 Juta</strong> · HEV <strong class="text-ink">Rp447 Juta</strong></p></div><a href="#mobil" onclick="openMobilCategory('xforce')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full shrink-0">LIHAT XFORCE</a></div>
           </div>
 
           <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
             <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Rise to Your Life's Adventure</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW XPANDER CROSS</h3><p class="text-xs text-muted leading-relaxed mt-2">Kombinasi kenyamanan MPV dengan tampilan SUV yang lebih berani.</p></div>
-            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp394 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp394 Jutaan</p></div><a href="#mobil" onclick="openMobilCategory('xpander-cross')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
           </div>
 
           <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
             <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/xpander-studio.jpg" alt="New Xpander" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Your Next Generation MPV</p><h3 class="text-lg font-semibold text-ink mt-0.5">NEW XPANDER</h3><p class="text-xs text-muted leading-relaxed mt-2">Ruang kabin nyaman dan fleksibel untuk keluarga Indonesia.</p></div>
-            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp327 Jutaan</p></div><a href="#mobil" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp327 Jutaan</p></div><a href="#mobil" onclick="openMobilCategory('xpander')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/canter-fe75shdx.jpg" alt="Canter FE 75 SHDX" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Mitsubishi Fuso Niaga</p><h3 class="text-lg font-semibold text-ink mt-0.5">CANTER FE 75 SHDX</h3><p class="text-xs text-muted leading-relaxed mt-2">Truk niaga super bertenaga untuk angkut berat, perkebunan, sawit, dan konstruksi di Riau.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between gap-2"><div><p class="text-[11px] text-muted">DP Rp 43 Juta · Angsuran</p><p class="text-sm font-semibold text-ink">Rp13.333.000 x 60 bln</p></div><a href="#mobil" onclick="openMobilCategory('niaga')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full shrink-0">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-black mb-4"><video src="assets/video/l300-euro4.mp4" controls playsinline preload="metadata" class="w-full h-auto block"></video></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">Pickup Legendaris Euro 4</p><h3 class="text-lg font-semibold text-ink mt-0.5">L300 EURO 4 (FD & CC)</h3><p class="text-xs text-muted leading-relaxed mt-2">Mesin Euro 4 lebih irit dan tangguh dengan bak luas untuk kelancaran usaha Anda.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between gap-2"><div><p class="text-[11px] text-muted">OTR Rp315,6 Juta</p><p class="text-base font-semibold text-ink">DP 10 Jutaan</p></div><a href="#mobil" onclick="openMobilCategory('niaga')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full shrink-0">LIHAT DETAIL</a></div>
+          </div>
+
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+            <div><div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10] mb-4"><img src="assets/cars/triton-studio.jpg" alt="All New Triton 4x4" class="w-full h-full object-cover" /></div><p class="text-[11px] uppercase tracking-wider text-muted font-medium">All New Pickup 4x4</p><h3 class="text-lg font-semibold text-ink mt-0.5">ALL NEW TRITON</h3><p class="text-xs text-muted leading-relaxed mt-2">Tersedia SC GLX 4x2, SC/DC HDX 4x4, DC GLS 4x4, DC Exceed 4x4, hingga DC Ultimate 4x4.</p></div>
+            <div class="mt-5 pt-4 border-t border-black/5 flex items-end justify-between gap-2"><div><p class="text-[11px] text-muted">Harga referensi mulai dari</p><p class="text-base font-semibold text-ink">Rp504,8 Jutaan</p></div><a href="#mobil" onclick="openMobilCategory('triton')" class="text-xs font-medium bg-[#111111] text-white px-4 py-2 rounded-full shrink-0">LIHAT DETAIL</a></div>
           </div>
 
           <div class="rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-[#111111] text-white flex flex-col justify-between">
@@ -370,7 +385,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="lg:col-span-5 bento-card bento-white-accent rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div><p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">PROMO HIGHLIGHT</p><h2 class="text-2xl font-semibold tracking-[-0.025em] text-ink mt-1">More possibilities.<br />Easier ownership.</h2></div>
             <ul class="space-y-2.5 text-xs text-muted">
@@ -418,102 +433,72 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 2: 02 — MOBIL (+ MITSUBISHI IN EVERY DETAIL) ==================== -->
-    <section id="page-mobil" data-page="mobil" class="page-view space-y-8 sm:space-y-10">
+    <!-- ==================== PAGE 2: 02 — MOBIL (KATALOG LENGKAP 34 VARIAN + CARI + SORTIR + KATEGORI) ==================== -->
+    <section id="page-mobil" data-page="mobil" class="page-view space-y-7 sm:space-y-9">
       <div class="max-w-2xl scroll-blur">
         <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">02 — MOBIL</p>
         <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Find the Mitsubishi made for you.</h2>
-        <p class="text-[13px] sm:text-sm text-muted mt-2">Seluruh jajaran kendaraan Mitsubishi pada program resmi Dipo Star Finance, lengkap dengan pilihan varian dan harga referensi.</p>
+        <p class="text-[13px] sm:text-sm text-muted mt-2">Seluruh jajaran 34 varian kendaraan Mitsubishi Pekanbaru lengkap dengan foto masing-masing unit, harga referensi resmi, fitur cari, sortir, dan pilihan kategori.</p>
       </div>
 
+      <!-- SEARCH, CATEGORY MENU & SORT CONTROL BAR -->
+      <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Kolom Cari -->
+          <div class="md:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="mobil-search" type="text" oninput="onMobilFilterChange()"
+                   placeholder="Cari mobil (mis. Pajero MY 26, Xforce HEV, Triton, L300...)"
+                   class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-soft border border-black/10 text-xs sm:text-sm text-ink focus:outline-none focus:border-ink" />
+            <button id="mobil-search-clear" type="button" onclick="clearMobilSearch()" aria-label="Hapus Pencarian"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-zinc-200 hover:bg-zinc-300 text-ink text-[11px] flex items-center justify-center">✕</button>
+          </div>
+
+          <!-- Daftar Menu / Pilih Kategori Mobil -->
+          <div class="md:col-span-4">
+            <select id="mobil-cat-select" onchange="selectMobilCategory(this.value)" aria-label="Pilih Kategori Mobil"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-soft border border-black/10 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-ink">
+              <option value="all">Daftar Mobil: Semua Kategori (34 Unit)</option>
+              <option value="pajero">New Pajero Sport & MY 26 (9 Unit)</option>
+              <option value="destinator">New Destinator (5 Unit)</option>
+              <option value="xforce">New Xforce & HEV (3 Unit)</option>
+              <option value="xpander-cross">New Xpander Cross (2 Unit)</option>
+              <option value="xpander">New Xpander (6 Unit)</option>
+              <option value="triton">All New Triton 2026 (6 Unit)</option>
+              <option value="niaga">Niaga: Canter & L300 Euro 4 (3 Unit)</option>
+            </select>
+          </div>
+
+          <!-- Opsi Sortir -->
+          <div class="md:col-span-3">
+            <select id="mobil-sort" onchange="onMobilFilterChange()" aria-label="Urutkan Mobil"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-soft border border-black/10 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-ink">
+              <option value="default">Urutkan: Per Kategori</option>
+              <option value="price-asc">Harga: Terendah → Tertinggi</option>
+              <option value="price-desc">Harga: Tertinggi → Terendah</option>
+              <option value="name-asc">Nama: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Daftar Menu Kategori (Pill Bar Interaktif — Klik untuk Masuk Kategori) -->
+        <div id="mobil-cat-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1"></div>
+
+        <!-- Status Counter & Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/5 text-xs">
+          <p id="mobil-result-count" class="text-muted font-medium">Menampilkan semua 34 unit Mitsubishi</p>
+          <button id="mobil-reset-btn" type="button" onclick="resetMobilFilters()"
+                  class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-mitsu hover:underline">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Tampilkan Semua Mobil</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DYNAMIC CATALOG CONTAINER (34 INDIVIDUAL CARDS WITH PHOTOS) -->
+      <div id="mobil-catalog-container" class="space-y-10 sm:space-y-12"></div>
+
       <div class="space-y-5 sm:space-y-6">
-        <!-- DESTINATOR -->
-        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center scroll-blur">
-          <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/destinator-studio.jpg" alt="Mitsubishi Destinator" class="w-full h-full object-cover" /></div>
-          <div class="lg:col-span-7 space-y-4">
-            <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">DESTINATOR</p><h3 class="text-xl sm:text-2xl font-semibold text-ink">Make every destination meaningful.</h3><p class="text-xs sm:text-sm text-muted mt-1">SUV keluarga dengan desain premium dan ruang kabin yang dirancang untuk kenyamanan perjalanan.</p></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>55th Anniversary Edition</span><strong class="text-ink tabular-nums shrink-0">Rp528.500.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Ultimate Premium</span><strong class="text-ink tabular-nums shrink-0">Rp523.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Ultimate</span><strong class="text-ink tabular-nums shrink-0">Rp492.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Exceed</span><strong class="text-ink tabular-nums shrink-0">Rp435.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>GLS</span><strong class="text-ink tabular-nums shrink-0">Rp406.000.000</strong></div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20Mitsubishi%20Destinator" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA DESTINATOR</a>
-              <a href="#simulasi-kredit" class="inline-flex justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">LIHAT SIMULASI KREDIT</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- NEW PAJERO SPORT -->
-        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center scroll-blur">
-          <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/pajero-studio.jpg" alt="New Pajero Sport" class="w-full h-full object-cover" /></div>
-          <div class="lg:col-span-7 space-y-4">
-            <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW PAJERO SPORT</p><h3 class="text-xl sm:text-2xl font-semibold text-ink">Born for adventure.</h3><p class="text-xs sm:text-sm text-muted mt-1">Desain tegas dan karakter premium untuk Anda yang menginginkan SUV dengan presence kuat.</p></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Dakar Ultimate 4x4 AT</span><strong class="text-ink tabular-nums shrink-0">Rp812.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Dakar Ultimate 4x2 AT</span><strong class="text-ink tabular-nums shrink-0">Rp747.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Dakar 4x2 AT</span><strong class="text-ink tabular-nums shrink-0">Rp700.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>GLX 4x4 MT</span><strong class="text-ink tabular-nums shrink-0">Rp650.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Exceed 4x2 AT</span><strong class="text-ink tabular-nums shrink-0">Rp637.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-3.5 py-2.5 flex justify-between gap-2"><span>Exceed 4x2 MT</span><strong class="text-ink tabular-nums shrink-0">Rp622.000.000</strong></div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Pajero%20Sport" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA PAJERO SPORT</a>
-              <a href="#simulasi-kredit" class="inline-flex justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">LIHAT SIMULASI KREDIT</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- NEW XFORCE -->
-        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center scroll-blur">
-          <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/xforce-studio.jpg" alt="New Xforce" class="w-full h-full object-cover" /></div>
-          <div class="lg:col-span-7 space-y-4">
-            <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW XFORCE & HEV</p><h3 class="text-xl sm:text-2xl font-semibold text-ink">Urban confidence, redefined.</h3><p class="text-xs sm:text-sm text-muted mt-1">Compact SUV dengan tampilan futuristik dan karakter modern untuk mobilitas perkotaan.</p></div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div class="bento-soft rounded-xl px-4 py-3"><p class="text-muted">Xforce HEV</p><strong class="text-ink text-sm tabular-nums">Rp447.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-4 py-3"><p class="text-muted">Xforce Ultimate</p><strong class="text-ink text-sm tabular-nums">Rp402.000.000</strong></div>
-              <div class="bento-soft rounded-xl px-4 py-3"><p class="text-muted">Xforce Exceed</p><strong class="text-ink text-sm tabular-nums">Rp390.000.000</strong></div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Xforce" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA XFORCE</a>
-              <a href="#simulasi-kredit" class="inline-flex justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-5 py-3 rounded-full">LIHAT SIMULASI KREDIT</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- NEW XPANDER CROSS & NEW XPANDER -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 scroll-blur">
-          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/xpander-cross-studio.jpg" alt="New Xpander Cross" class="w-full h-full object-cover" /></div>
-              <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW XPANDER CROSS</p><h3 class="text-xl font-semibold text-ink">Adventure meets comfort.</h3><p class="text-xs text-muted mt-1">Kenyamanan keluarga dengan tampilan SUV yang lebih sporty.</p></div>
-              <div class="space-y-2 text-xs">
-                <div class="bento-soft rounded-xl px-4 py-2.5 flex justify-between"><span>Xpander Cross CVT Premium</span><strong class="text-ink tabular-nums">Rp426.500.000</strong></div>
-                <div class="bento-soft rounded-xl px-4 py-2.5 flex justify-between"><span>Xpander Cross MT</span><strong class="text-ink tabular-nums">Rp394.000.000</strong></div>
-              </div>
-            </div>
-            <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Xpander%20Cross" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA XPANDER CROSS</a>
-          </div>
-
-          <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div class="rounded-2xl overflow-hidden bg-soft aspect-[16/10]"><img src="assets/cars/xpander-studio.jpg" alt="New Xpander" class="w-full h-full object-cover" /></div>
-              <div><p class="text-[11px] uppercase tracking-widest text-muted font-medium">NEW XPANDER</p><h3 class="text-xl font-semibold text-ink">Space for everything that matters.</h3><p class="text-xs text-muted mt-1">MPV yang dirancang untuk memberikan ruang, kenyamanan, dan fleksibilitas bagi keluarga.</p></div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Ultimate CVT</span><strong class="text-ink tabular-nums">Rp401.500.000</strong></div>
-                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Ultimate MT</span><strong class="text-ink tabular-nums">Rp376.000.000</strong></div>
-                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Exceed Tourer CVT</span><strong class="text-ink tabular-nums">Rp352.500.000</strong></div>
-                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>Exceed Tourer MT</span><strong class="text-ink tabular-nums">Rp340.500.000</strong></div>
-                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>GLS CVT</span><strong class="text-ink tabular-nums">Rp337.000.000</strong></div>
-                <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between"><span>GLS MT</span><strong class="text-ink tabular-nums">Rp327.000.000</strong></div>
-              </div>
-            </div>
-            <a href="https://wa.me/6281267217898?text=Halo%20Pak%20Habib,%20saya%20ingin%20tanya%20New%20Xpander" target="_blank" class="inline-flex justify-center bg-[#111111] text-white text-xs font-medium px-5 py-3 rounded-full">TANYA XPANDER</a>
-          </div>
-        </div>
-
         <!-- DIPINDAHKAN DARI GALERI: MITSUBISHI IN EVERY DETAIL -->
         <div class="pt-4 space-y-5 scroll-blur">
           <div>
@@ -587,6 +572,8 @@
         <button onclick="renderPdfTab('xforce')" id="ptab-xforce" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-[#111111] text-white">1. Xforce & HEV (DP 10% / 20% / 55%)</button>
         <button onclick="renderPdfTab('bunga0')" id="ptab-bunga0" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink">2. Paket Bunga 0% s/d 2 Thn</button>
         <button onclick="renderPdfTab('bungaRingan')" id="ptab-bungaRingan" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink">3. Paket Bunga Ringan (Tenor s/d 71 Bln)</button>
+        <button onclick="renderPdfTab('niaga')" id="ptab-niaga" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink">4. Niaga (Canter & L300 Euro 4)</button>
+        <button onclick="renderPdfTab('triton')" id="ptab-triton" class="ptab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-xs font-medium bg-white border border-black/10 text-muted hover:text-ink">5. All New Triton 2026 (ADDB & TDP)</button>
       </div>
 
       <div id="pdf-kredit-container" class="space-y-6">
@@ -680,7 +667,7 @@
               <div><label class="block text-xs font-medium text-ink mb-1.5">Nomor WhatsApp</label><input id="td-wa" type="tel" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label class="block text-xs font-medium text-ink mb-1.5">Pilih Kendaraan</label><select id="td-mobil" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"><option>Mitsubishi Destinator</option><option>Mitsubishi Pajero Sport</option><option>Mitsubishi Xforce</option><option>Mitsubishi Xpander Cross</option><option>Mitsubishi Xpander</option></select></div>
+              <div><label class="block text-xs font-medium text-ink mb-1.5">Pilih Kendaraan</label><select id="td-mobil" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"><option>Mitsubishi Destinator</option><option>Mitsubishi Pajero Sport</option><option>Mitsubishi Xforce</option><option>Mitsubishi Xpander Cross</option><option>Mitsubishi Xpander</option><option>Mitsubishi All New Triton</option><option>Mitsubishi L300 Euro 4</option><option>Mitsubishi Canter FE 75 SHDX</option></select></div>
               <div><label class="block text-xs font-medium text-ink mb-1.5">Tanggal yang Diinginkan</label><input id="td-tgl" type="date" required class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink" /></div>
             </div>
             <div><label class="block text-xs font-medium text-ink mb-1.5">Pesan</label><textarea id="td-pesan" rows="3" placeholder="Contoh: Saya ingin test drive Xforce Ultimate." class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"></textarea></div>
@@ -841,36 +828,36 @@
 
     </section>
 
-    <!-- ==================== PAGE 7: CLIENT KAMI (URUTAN: 1. VIDEO -> 2. FOTO DOKUMENTASI -> 3. POSTER) ==================== -->
+    <!-- ==================== PAGE 7: SERAH TERIMA UNIT (URUTAN: 1. ALBUM PHOTO DELIVERY -> 2. VIDEO -> 3. POSTER) ==================== -->
     <section id="page-client-kami" data-page="client-kami" class="page-view space-y-12 sm:space-y-16">
       <div class="scroll-blur">
-        <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">CLIENT KAMI</p>
-        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Kepercayaan Pelanggan Mitsubishi Riau.</h2>
-        <p class="text-[13px] sm:text-sm text-muted mt-1.5">Dokumentasi video, momen serah terima unit bersama pelanggan, serta informasi poster penawaran resmi bersama Habib Mustofa, A.Md.</p>
+        <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">SERAH TERIMA & CLIENT KAMI</p>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mt-1">Album Delivery & Serah Terima Unit.</h2>
+        <p class="text-[13px] sm:text-sm text-muted mt-1.5">Dokumentasi foto serah terima / delivery unit bersama pelanggan setia Mitsubishi Motors Pekanbaru & Riau, dilengkapi video dan poster penawaran resmi bersama Habib Mustofa, A.Md.</p>
       </div>
 
-      <!-- 1. VIDEO CLIENT (Judul -> Deskripsi -> Video) -->
+      <!-- 1. ALBUM PHOTO DELIVERY & SERAH TERIMA UNIT (PALING ATAS) -->
       <div class="space-y-5">
         <div class="max-w-2xl scroll-blur">
-          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">01 / VIDEO</p>
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">01 / ALBUM PHOTO DELIVERY UNIT</p>
+          <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Album Foto Serah Terima & Delivery Unit</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Kumpulan foto serah terima / delivery unit kepada pelanggan Mitsubishi Pekanbaru & Riau (tampil penuh tanpa terpotong — klik foto untuk memperbesar).</p>
+        </div>
+        <div id="client-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start"></div>
+      </div>
+
+      <!-- 2. VIDEO CLIENT -->
+      <div class="space-y-5 pt-4 border-t border-black/10">
+        <div class="max-w-2xl scroll-blur">
+          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">02 / VIDEO</p>
           <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Video Unit & Serah Terima</h3>
           <p class="text-xs sm:text-sm text-muted mt-1">Cuplikan video unit terbaru, review singkat, dan momen persiapan penyerahan kendaraan Mitsubishi di Pekanbaru.</p>
         </div>
         <div id="client-video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
       </div>
 
-      <!-- 2. FOTO DOKUMENTASI CLIENT (Judul -> Deskripsi -> Foto Dokumentasi Full Ratio Anti-Glitch) -->
-      <div class="space-y-5 pt-4 border-t border-black/5">
-        <div class="max-w-2xl scroll-blur">
-          <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">02 / FOTO DOKUMENTASI</p>
-          <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Dokumentasi Serah Terima Bersama Client</h3>
-          <p class="text-xs sm:text-sm text-muted mt-1">Momen kebersamaan dan serah terima unit kepada pelanggan setia Mitsubishi Motors Pekanbaru & Riau (tampil penuh tanpa terpotong).</p>
-        </div>
-        <div id="client-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start"></div>
-      </div>
-
-      <!-- 3. POSTER PROMO (Judul -> Deskripsi -> Poster Full Ratio) -->
-      <div class="space-y-5 pt-4 border-t border-black/5">
+      <!-- 3. POSTER PROMO -->
+      <div class="space-y-5 pt-4 border-t border-black/10">
         <div class="max-w-2xl scroll-blur">
           <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">03 / POSTER</p>
           <h3 class="text-xl sm:text-2xl font-semibold text-ink mt-0.5">Poster Informasi & Promo Dealer</h3>
@@ -922,7 +909,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium text-ink mb-1.5">Mobil yang Diminati</label>
-              <select id="ct-mobil" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"><option>Destinator</option><option>Pajero Sport</option><option>Xforce</option><option>Xpander Cross</option><option>Xpander</option><option>Belum menentukan</option></select>
+              <select id="ct-mobil" class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"><option>Destinator</option><option>Pajero Sport</option><option>Xforce</option><option>Xpander Cross</option><option>Xpander</option><option>All New Triton</option><option>L300 Euro 4</option><option>Canter FE 75 SHDX</option><option>Belum menentukan</option></select>
             </div>
             <div><label class="block text-xs font-medium text-ink mb-1.5">Pesan</label><textarea id="ct-pesan" rows="4" required placeholder="Tulis pertanyaan Anda mengenai harga, promo, kredit, atau test drive..." class="w-full px-4 py-3 rounded-xl bg-white border border-black/10 text-sm focus:outline-none focus:border-ink"></textarea></div>
             <button type="submit" class="w-full bg-[#111111] hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium py-3.5 rounded-full">KIRIM VIA WHATSAPP</button>
@@ -934,12 +921,11 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 sm:pb-12 border-t border-black/5 mt-10">
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 sm:pb-12 border-t border-black/10 mt-10">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs text-muted">
       <div class="md:col-span-5 space-y-2.5">
         <div class="flex items-center gap-3">
-          <img src="assets/logo-mitsubishi.png" alt="Mitsubishi Motors" class="h-10 w-auto object-contain" />
-          <span class="text-sm font-bold text-ink tracking-wider">MITSUBISHI HABIB PEKANBARU</span>
+          <img src="assets/logo-mitsubishi-horizontal.png" alt="Mitsubishi Motors" class="h-10 w-auto object-contain" />
         </div>
         <p class="font-medium text-ink">PT. Dipo International Pahala Otomotif</p>
         <p>Your Mitsubishi Sales Consultant in Pekanbaru, Riau.</p>
@@ -953,7 +939,7 @@
           <a href="#promo" class="hover:text-ink">Promo</a>
           <a href="#test-drive" class="hover:text-ink">Test Drive</a>
           <a href="#tentang-kami" class="hover:text-ink">Tentang Kami</a>
-          <a href="#client-kami" class="hover:text-ink">Client Kami</a>
+          <a href="#serah-terima" class="hover:text-ink">Serah Terima</a>
           <a href="#kontak" class="hover:text-ink">Kontak</a>
         </div>
       </div>
@@ -991,7 +977,8 @@
     const validPages = ['beranda', 'mobil', 'simulasi-kredit', 'promo', 'test-drive', 'tentang-kami', 'client-kami', 'kontak'];
 
     function navigateTo(pageId) {
-      const target = validPages.includes(pageId) ? pageId : 'beranda';
+      const normalized = pageId === 'serah-terima' ? 'client-kami' : pageId;
+      const target = validPages.includes(normalized) ? normalized : 'beranda';
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.toggle('active', sec.dataset.page === target));
       document.querySelectorAll('.nav-link').forEach(link => {
         const isActive = link.dataset.nav === target;
@@ -1148,7 +1135,7 @@
                   <tbody class="divide-y divide-black/5">
                     ${g.rows.map(r => `
                       <tr class="hover:bg-soft/80">
-                        ${r.map((cell, idx) => `<td class="py-2.5 px-3 whitespace-nowrap tabular-nums ${idx === 0 ? 'font-medium text-ink' : idx >= 3 ? 'text-right font-semibold text-ink' : 'text-muted'}">${idx >= 1 && idx !== 2 ? 'Rp ' + cell : cell}</td>`).join('')}
+                        ${r.map((cell, idx) => `<td class="py-2.5 px-3 whitespace-nowrap tabular-nums ${idx === 0 ? 'font-medium text-ink' : idx >= 3 ? 'text-right font-semibold text-ink' : 'text-muted'}">${idx >= 1 && idx !== 2 && /^\d/.test(cell) ? 'Rp ' + cell : cell}</td>`).join('')}
                       </tr>
                     `).join('')}
                   </tbody>
@@ -1238,11 +1225,219 @@
       .to([mainEl, headerEl], { filter: 'blur(0px)', opacity: 1, duration: 0.7, ease: 'power2.out' }, '<');
     }
 
-    // Init
+    // ==================== CATALOG MOBIL (SEARCH + SORT + CATEGORY FILTER) ====================
+    let activeMobilCat = 'all';
+
+    function renderMobilCardHtml(car) {
+      const mediaHtml = car.video
+        ? `<div class="rounded-2xl overflow-hidden bg-black"><video src="${car.video}" controls playsinline preload="metadata" class="w-full h-auto block"></video></div>`
+        : `<div class="relative rounded-2xl overflow-hidden bg-soft aspect-[16/10]">
+             <img src="${car.img}" alt="${car.name}" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+             ${car.badge ? `<span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${car.isNew ? 'bg-[#E60012] text-white shadow' : 'bg-[#111827]/90 text-white'}">${car.badge}</span>` : ''}
+           </div>`;
+
+      const specsHtml = (car.specs || []).map(([k, v]) => `
+        <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between gap-2">
+          <span class="text-muted">${k}</span>
+          <strong class="text-ink tabular-nums text-right shrink-0">${v}</strong>
+        </div>
+      `).join('');
+
+      return `
+        <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            ${mediaHtml}
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-muted font-semibold">${car.sub}</p>
+              <h4 class="text-base sm:text-lg font-semibold text-ink mt-0.5 leading-snug">${car.name}</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">${car.desc}</p>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="bento-soft rounded-xl px-3.5 py-2 flex justify-between gap-2">
+                <span class="text-muted">${car.price > 0 ? 'Harga OTR' : 'Penawaran'}</span>
+                <strong class="text-ink text-[13px] tabular-nums shrink-0">${car.priceLabel}</strong>
+              </div>
+              ${specsHtml}
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <a href="https://wa.me/6281267217898?text=${encodeURIComponent(car.waText)}" target="_blank"
+               class="flex-1 inline-flex items-center justify-center bg-[#111111] text-white text-xs font-medium px-4 py-2.5 rounded-full">Tanya Unit</a>
+            <a href="#simulasi-kredit" onclick="renderPdfTab('${car.kreditTab || 'bungaRingan'}')"
+               class="inline-flex items-center justify-center bg-soft border border-black/5 text-ink text-xs font-medium px-4 py-2.5 rounded-full">Simulasi</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMobilCatPills() {
+      const wrap = document.getElementById('mobil-cat-pills');
+      if (!wrap || typeof MOBIL_CATEGORIES === 'undefined') return;
+      const items = [
+        { id: 'all', label: `Semua Mobil (${MOBIL_CATALOG.length})` },
+        ...MOBIL_CATEGORIES.map(c => ({
+          id: c.id,
+          label: `${c.label} (${MOBIL_CATALOG.filter(m => m.category === c.id).length})`
+        }))
+      ];
+      wrap.innerHTML = items.map(item => {
+        const active = activeMobilCat === item.id;
+        return `<button type="button" onclick="selectMobilCategory('${item.id}')"
+                  class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-colors ${active ? 'bg-[#111111] text-white' : 'bg-soft border border-black/10 text-muted hover:text-ink'}">${item.label}</button>`;
+      }).join('');
+    }
+
+    function renderMobilCatalog() {
+      const container = document.getElementById('mobil-catalog-container');
+      if (!container || typeof MOBIL_CATALOG === 'undefined') return;
+
+      const searchEl = document.getElementById('mobil-search');
+      const sortEl = document.getElementById('mobil-sort');
+      const clearBtn = document.getElementById('mobil-search-clear');
+      const resetBtn = document.getElementById('mobil-reset-btn');
+      const countEl = document.getElementById('mobil-result-count');
+      const catSelect = document.getElementById('mobil-cat-select');
+
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const sortVal = sortEl ? sortEl.value : 'default';
+
+      if (clearBtn) clearBtn.classList.toggle('hidden', !query);
+      if (catSelect) catSelect.value = activeMobilCat;
+      const isFiltered = activeMobilCat !== 'all' || query !== '' || sortVal !== 'default';
+      if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
+
+      renderMobilCatPills();
+
+      // Filter cars
+      let filtered = MOBIL_CATALOG.filter(car => {
+        if (activeMobilCat !== 'all' && car.category !== activeMobilCat) return false;
+        if (query) {
+          const catObj = MOBIL_CATEGORIES.find(c => c.id === car.category);
+          const hay = `${car.name} ${car.sub} ${car.desc} ${car.badge || ''} ${car.priceLabel} ${catObj ? catObj.label : ''}`.toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      });
+
+      if (countEl) {
+        countEl.textContent = filtered.length === MOBIL_CATALOG.length
+          ? `Menampilkan semua ${MOBIL_CATALOG.length} unit Mitsubishi`
+          : `Menampilkan ${filtered.length} dari ${MOBIL_CATALOG.length} unit Mitsubishi`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bento-card rounded-2xl sm:rounded-3xl p-8 sm:p-12 text-center space-y-3">
+            <p class="text-lg font-semibold text-ink">Unit tidak ditemukan</p>
+            <p class="text-xs sm:text-sm text-muted">Coba kata kunci lain seperti Pajero, MY 26, Destinator, Xforce, Xpander, Triton, Canter, atau L300.</p>
+            <button type="button" onclick="resetMobilFilters()" class="inline-flex items-center justify-center bg-[#111111] text-white text-xs font-medium px-5 py-2.5 rounded-full">Tampilkan Semua Mobil</button>
+          </div>
+        `;
+        return;
+      }
+
+      // If user chose price/name sort OR typed a search query -> flat sorted grid
+      if (sortVal !== 'default' || query !== '') {
+        const sorted = [...filtered];
+        if (sortVal === 'price-asc') {
+          sorted.sort((a, b) => (a.price || 9999999999) - (b.price || 9999999999));
+        } else if (sortVal === 'price-desc') {
+          sorted.sort((a, b) => (b.price || 0) - (a.price || 0));
+        } else if (sortVal === 'name-asc') {
+          sorted.sort((a, b) => a.name.localeCompare(b.name));
+        }
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+            ${sorted.map(renderMobilCardHtml).join('')}
+          </div>
+        `;
+      } else {
+        // Default: neatly grouped by category (shows ALL categories if activeMobilCat === 'all')
+        const catsToShow = activeMobilCat === 'all'
+          ? MOBIL_CATEGORIES
+          : MOBIL_CATEGORIES.filter(c => c.id === activeMobilCat);
+
+        container.innerHTML = catsToShow.map(cat => {
+          const carsInCat = filtered.filter(m => m.category === cat.id);
+          if (!carsInCat.length) return '';
+          const videosHtml = cat.videos ? `
+            <div class="bento-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-3">
+              <p class="text-[11px] uppercase tracking-widest text-muted font-medium">VIDEO ${cat.label.toUpperCase()}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                ${cat.videos.map(v => `<div class="rounded-2xl overflow-hidden bg-black border border-black/5"><video src="${v.src}" controls playsinline preload="metadata" class="w-full h-auto block"></video></div>`).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <div id="cat-section-${cat.id}" class="space-y-4 sm:space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.12em] text-muted font-medium">${cat.eyebrow}</p>
+                  <h3 class="text-xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink mt-0.5">${cat.title}</h3>
+                  <p class="text-xs sm:text-sm text-muted mt-1 max-w-2xl">${cat.desc}</p>
+                </div>
+                <a href="#simulasi-kredit" onclick="renderPdfTab('${cat.kreditTab}')"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-black/10 text-ink text-xs font-semibold px-4 py-2.5 rounded-full shrink-0">
+                  <span>Simulasi Kredit ${cat.label}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+                ${carsInCat.map(renderMobilCardHtml).join('')}
+              </div>
+              ${videosHtml}
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function selectMobilCategory(catId) {
+      activeMobilCat = catId || 'all';
+      renderMobilCatalog();
+    }
+
+    function onMobilFilterChange() {
+      renderMobilCatalog();
+    }
+
+    function clearMobilSearch() {
+      const el = document.getElementById('mobil-search');
+      if (el) el.value = '';
+      renderMobilCatalog();
+    }
+
+    function resetMobilFilters() {
+      activeMobilCat = 'all';
+      const s = document.getElementById('mobil-search');
+      const so = document.getElementById('mobil-sort');
+      if (s) s.value = '';
+      if (so) so.value = 'default';
+      renderMobilCatalog();
+    }
+
+    function openMobilCategory(catId) {
+      activeMobilCat = catId || 'all';
+      const s = document.getElementById('mobil-search');
+      const so = document.getElementById('mobil-sort');
+      if (s) s.value = '';
+      if (so) so.value = 'default';
+      renderMobilCatalog();
+      navigateTo('mobil');
+    }
+
+    // Init: Always start at Beranda on fresh visit/reload (unless opening #admin)
+    renderMobilCatalog();
     renderClientSections();
     renderPdfTab('xforce');
     applyAnimationState(localStorage.getItem('mitsu_anim_enabled') !== '0');
-    handleHashChange();
+    if (window.location.hash !== '#admin' && !window.location.search.includes('admin')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search + '#beranda');
+      navigateTo('beranda');
+    } else {
+      handleHashChange();
+    }
     runOpeningLoader();
   </script>
   <script src="admin-cms.js"></script>

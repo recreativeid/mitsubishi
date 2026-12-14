@@ -347,8 +347,8 @@
         </div>
       </div>
 
-      <!-- 3. RIGHT SIDEBAR INSPECTOR (Muncul saat klik teks/gambar) -->
-      <aside id="admin-sidebar" class="fixed top-12 right-0 bottom-0 z-[95] w-full sm:w-96 bg-white border-l border-black/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+      <!-- 3. RIGHT SIDEBAR INSPECTOR (Hanya aktif di Mode Admin) -->
+      <aside id="admin-sidebar" class="hidden fixed top-12 right-0 bottom-0 z-[95] w-full sm:w-96 bg-white border-l border-black/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
         <div class="p-4 sm:p-5 border-b border-black/5 flex items-center justify-between bg-soft">
           <div>
             <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold">LIVE EDITOR</p>
@@ -445,6 +445,7 @@
     isAdminActive = true;
     document.body.classList.add('admin-edit-mode');
     document.getElementById('admin-topbar').classList.remove('hidden');
+    document.getElementById('admin-sidebar').classList.remove('hidden');
     tagEditableElements();
   }
 
@@ -453,6 +454,7 @@
     document.body.classList.remove('admin-edit-mode');
     document.getElementById('admin-topbar').classList.add('hidden');
     closeSidebar();
+    document.getElementById('admin-sidebar').classList.add('hidden');
   }
 
   function closeSidebar() {
@@ -721,9 +723,9 @@
         <div>
           <label class="block font-semibold text-ink mb-1.5">Pilih Lokasi Penempatan</label>
           <select id="add-media-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-soft border border-black/10 text-xs">
-            <option value="photos">Client Kami — Foto Dokumentasi</option>
-            <option value="posters">Client Kami — Poster Promo</option>
-            <option value="videos">Client Kami — Video Unit & Serah Terima</option>
+            <option value="photos">Serah Terima — Album Foto Delivery Unit</option>
+            <option value="posters">Serah Terima — Poster Promo</option>
+            <option value="videos">Serah Terima — Video Unit & Serah Terima</option>
           </select>
         </div>
         <div>
