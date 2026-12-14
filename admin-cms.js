@@ -724,7 +724,7 @@
           <label class="block font-semibold text-ink mb-1.5">Pilih Lokasi Penempatan</label>
           <select id="add-media-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-soft border border-black/10 text-xs">
             <option value="photos">Serah Terima — Album Foto Delivery Unit</option>
-            <option value="posters">Serah Terima — Poster Promo</option>
+            <option value="posters">Promo — Poster Informasi & Promo Dealer</option>
             <option value="videos">Serah Terima — Video Unit & Serah Terima</option>
           </select>
         </div>
@@ -789,7 +789,7 @@
       if (saveCustomClients(data)) {
         await renderCustomClientMedia();
         closeSidebar();
-        if (typeof navigateTo === 'function') navigateTo('client-kami');
+        if (typeof navigateTo === 'function') navigateTo(cat === 'posters' ? 'promo' : 'client-kami');
         showToast(`${cat === 'videos' ? 'Video' : 'Gambar'} baru berhasil ditambahkan!`);
       }
     };
